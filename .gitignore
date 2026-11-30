@@ -20,6 +20,8 @@ venv/
 config/machines.json
 config/web-auto.yaml
 web-auto/config.yaml
+sidechat-bridge/machines.json
+state/
 web-auto/cookies/
 web-auto/profile*/
 web-auto/screenshots/

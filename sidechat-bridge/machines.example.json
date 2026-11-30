@@ -1,0 +1,26 @@
+{
+  "daemon_base_default": "http://127.0.0.1:8920",
+  "extra_machines": {
+    "agent-epsilon": {
+      "daemon_base": "http://198.51.100.13:8920"
+    }
+  },
+  "machines": {
+    "agent-alpha": {
+      "chat_id": "00000000-0000-0000-0000-000000000000",
+      "daemon_base": "http://127.0.0.1:8920"
+    },
+    "agent-beta": {
+      "chat_id": "00000000-0000-0000-0000-000000000001",
+      "daemon_base": "http://127.0.0.1:8920"
+    },
+    "agent-delta": {
+      "chat_id": "00000000-0000-0000-0000-000000000003",
+      "daemon_base": "http://198.51.100.12:8920"
+    },
+    "agent-gamma": {
+      "chat_id": "00000000-0000-0000-0000-000000000002",
+      "daemon_base": "http://198.51.100.11:8920"
+    }
+  }
+}
