@@ -6,7 +6,7 @@ Run from the repository root:
 
 Environment variables:
     DISPATCH_BIND            Bind address (default: 127.0.0.1)
-    DISPATCH_PORT            Listen port (default: 8899)
+    DISPATCH_PORT            Listen port (default: 8080)
     DISPATCH_MACHINES_CONFIG Path to machines.json (default: config/machines.json)
     DISPATCH_ADMIN_KEY       Admin key for Web UI / admin APIs
     WEB_AUTO_TOKEN           Bearer token shared with web-auto daemons
@@ -143,7 +143,7 @@ def main() -> None:
     signal.signal(signal.SIGINT, _sig_handler)
 
     host = os.environ.get("DISPATCH_BIND", "127.0.0.1")
-    port = int(os.environ.get("DISPATCH_PORT", "8899"))
+    port = int(os.environ.get("DISPATCH_PORT", "8080"))
     httpd = ThreadingDispatchServer((host, port), DispatchHTTPHandler)
     logger.info("Muse Fleet Dispatch listening on http://%s:%d/dispatch/", host, port)
     httpd.serve_forever()

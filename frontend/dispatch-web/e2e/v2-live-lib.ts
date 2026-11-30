@@ -117,7 +117,7 @@ export function loadConfig(): V2Config {
   let scenarios = splitList(process.env.V2_SCENARIOS, [...SCENARIOS_ALL]);
   if (readOnly) scenarios = scenarios.filter((s) => s === "history");
   return {
-    base: process.env.V2_BASE || "http://127.0.0.1:8899",
+    base: process.env.V2_BASE || "http://127.0.0.1:8080",
     machines: splitList(process.env.V2_MACHINES, [...MACHINES_ALL]),
     scenarios,
     readOnly,

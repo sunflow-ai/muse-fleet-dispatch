@@ -1,4 +1,4 @@
-// 纯 JS SHA-256：不依赖 crypto.subtle（它只在安全上下文 https/localhost 才有，内网 http://198.51.100.252:8899 下是 undefined）。
+// 纯 JS SHA-256：不依赖 crypto.subtle（它只在安全上下文 https/localhost 才有，内网 http://198.51.100.252:8080 下是 undefined）。
 // 附件上限 25MB，同步算即可。输出 64 位小写 hex，与服务端 /files/init 的 sha256 一致。
 const K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,

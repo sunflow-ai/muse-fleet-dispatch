@@ -36,9 +36,9 @@ def _status_client():
 def test_cors_allows_workbench_origin_only():
     with patch("daemon.client", _status_client()):
         tc = TestClient(daemon.app)
-        ok = tc.get("/api/status", headers={"Origin": "http://127.0.0.1:8899"})
+        ok = tc.get("/api/status", headers={"Origin": "http://127.0.0.1:8080"})
         assert ok.status_code == 200
-        assert ok.headers.get("access-control-allow-origin") == "http://127.0.0.1:8899"
+        assert ok.headers.get("access-control-allow-origin") == "http://127.0.0.1:8080"
         bad = tc.get("/api/status", headers={"Origin": "https://evil.example"})
         assert bad.status_code == 200
         assert "access-control-allow-origin" not in bad.headers

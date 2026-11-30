@@ -5,7 +5,7 @@
 **Muse Fleet Dispatch** combines two decoupled layers into a fork-and-run open-source stack:
 
 1. **`web-auto/`** — A browser-automation SDK, CLI, and 7×24 FastAPI daemon (`:8920`) powered by **Patchright** (CDP-leak-free Playwright replacement), a **Biometric Motor** (Fitts's Law + cubic Bezier mouse trajectories, truncated 2D Gaussian click offsets, QWERTY adjacent-key typo simulation), and **Stealth** defenses (WebRTC UDP leak blocking, fingerprint alignment, HTTP 429/challenge circuit breaker).
-2. **`dispatch/` + `frontend/dispatch-web/`** — A multi-agent **Web Dispatch Console** (`:8899/dispatch/`), SQLite WAL task bus, SSE live streaming gateway, automatic primary/fallback daemon router, and **MCP (`/mcp/dispatch`)** server.
+2. **`dispatch/` + `frontend/dispatch-web/`** — A multi-agent **Web Dispatch Console** (`:8080/dispatch/`), SQLite WAL task bus, SSE live streaming gateway, automatic primary/fallback daemon router, and **MCP (`/mcp/dispatch`)** server.
 
 ---
 
@@ -14,7 +14,7 @@
 ```text
 +-------------------------------------------------------------------+
 |               Web Dispatch Console (React + Vite)                 |
-|             http://127.0.0.1:8899/dispatch/                       |
+|             http://127.0.0.1:8080/dispatch/                       |
 +---------------------------------+---------------------------------+
                                   | REST + SSE + MJPEG
                                   v
@@ -118,14 +118,14 @@ set -a && source ../.env && set +a
 uvicorn daemon:app --host 127.0.0.1 --port 8920
 ```
 
-**Terminal 2 — Start Dispatch Web Server (`:8899`)**
+**Terminal 2 — Start Dispatch Web Server (`:8080`)**
 
 ```bash
 set -a && source .env && set +a
 python3 -m dispatch.app
 ```
 
-Open **`http://127.0.0.1:8899/dispatch/`** in your browser to dispatch tasks to your fleet.
+Open **`http://127.0.0.1:8080/dispatch/`** in your browser to dispatch tasks to your fleet.
 
 ---
 
@@ -165,7 +165,7 @@ muse-fleet-dispatch/
 │   ├── machines.example.json    # Fleet topology template
 │   └── web-auto.example.yaml    # Browser automation config template
 ├── dispatch/
-│   ├── app.py                   # Standalone HTTP server (:8899)
+│   ├── app.py                   # Standalone HTTP server (:8080)
 │   ├── server/                  # SQLite WAL bus, live gateway, router, MCP
 │   └── tests/                   # Dispatch backend test suite
 ├── docs/

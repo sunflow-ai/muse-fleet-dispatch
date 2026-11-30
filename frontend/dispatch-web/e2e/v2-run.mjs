@@ -18,7 +18,7 @@
 //   --read-only        only the history scenario (no sends/clicks/interrupts)
 //   --inject a,b       daemon-kill,tunnel-kill,workbench-restart,primary-block
 //   --box <box>        exactly one box for injection: 252|edge-box-3|bois|edge-box-1
-//   --base <url>       panel base (default http://127.0.0.1:8899)
+//   --base <url>       panel base (default http://127.0.0.1:8080)
 //   --log-dir <dir>    run log dir (default results/v2-e2e/<runId>/)
 //   --send-timeout-ms  wait for done (default 240000)
 //
@@ -46,7 +46,7 @@ Usage: node e2e/v2-run.mjs [flags]
   --read-only        history only (no sends/clicks/interrupts)
   --inject a,b       ${INJECTS.join(",")} (requires --box, Phase 4 only)
   --box <box>        ${BOXES.join(" | ")} (exactly one)
-  --base <url>       default http://127.0.0.1:8899
+  --base <url>       default http://127.0.0.1:8080
   --log-dir <dir>    default results/v2-e2e/<runId>/
   --send-timeout-ms  default 240000
   --list             print scenarios and exit`);
@@ -135,7 +135,7 @@ const env = {
   V2_READ_ONLY: flags.readOnly ? "1" : "0",
   V2_INJECT: inject.join(","),
   V2_INJECT_BOX: box,
-  V2_BASE: flags.base || "http://127.0.0.1:8899",
+  V2_BASE: flags.base || "http://127.0.0.1:8080",
   V2_LOG_DIR: logDir,
   V2_SEND_TIMEOUT_MS: flags["send-timeout-ms"] || "240000",
 };

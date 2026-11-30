@@ -4,7 +4,7 @@
 
 | Layer | Port | Responsibility |
 | :--- | :--- | :--- |
-| **Dispatch Gateway** (`dispatch/`) | `8899` | Web Console UI, SQLite WAL task/turn store, primary/fallback routing, MCP gateway (`/mcp/dispatch`), admin & auth |
+| **Dispatch Gateway** (`dispatch/`) | `8080` | Web Console UI, SQLite WAL task/turn store, primary/fallback routing, MCP gateway (`/mcp/dispatch`), admin & auth |
 | **Web-Auto Daemon** (`web-auto/daemon.py`) | `8920` | Headless Patchright browser pool, biometric input motor, stealth hardening, SSE chat streaming, WebP/MJPEG viewport capture |
 
 Keeping `dispatch` stateless wrt browser processes allows you to run `N` `web-auto` daemons across different hosts or network exits while controlling all of them from a single Web Console.
@@ -24,7 +24,7 @@ Each machine entry in `config/machines.json` can declare `daemon_routes`:
 
 ## 3. Core Endpoints
 
-### Dispatch Gateway (`:8899`)
+### Dispatch Gateway (`:8080`)
 
 - `GET /dispatch/` — Web Dispatch Console SPA
 - `GET /api/v1/dispatch/machines` — List configured fleet agents
@@ -53,6 +53,6 @@ All requests require `X-Web-Auto-Token: <WEB_AUTO_TOKEN>` when `WEB_AUTO_TOKEN` 
 ## 4. Security Checklist Before Publishing Forks
 
 1. **Bearer Token**: Always set a strong random `WEB_AUTO_TOKEN` in `.env` across the Dispatch server and all `web-auto` daemons.
-2. **Admin Key**: Set `DISPATCH_ADMIN_KEY` before exposing `:8899` beyond `127.0.0.1`.
+2. **Admin Key**: Set `DISPATCH_ADMIN_KEY` before exposing `:8080` beyond `127.0.0.1`.
 3. **CORS Origins**: Keep `DISPATCH_CORS_ORIGINS` restricted to your actual console origins (never `*` with credentials).
 4. **Cookies & Profiles**: Keep `web-auto/cookies/` and `web-auto/profile*/` local only; never push session cookies to GitHub.

@@ -1190,7 +1190,7 @@ _background_tasks: set = set()
 # 252 本机浏览器里打开的任意网站都能驱动它发消息/执行 JS。实测面板前端并不直连
 # 8920（经 workbench 后端 live_gateway/web_daemon 代理），这里是纵深防御；如未来
 # 有工作台页面需要直连，把它的来源加进下面这个列表，不要改回 "*"。
-_DEFAULT_CORS = "http://127.0.0.1:8899,http://localhost:8899,http://127.0.0.1:5173,http://localhost:5173"
+_DEFAULT_CORS = "http://127.0.0.1:8080,http://localhost:8080"
 WORKBENCH_ORIGINS = [
     o.strip()
     for o in os.environ.get("DISPATCH_CORS_ORIGINS", _DEFAULT_CORS).split(",")
