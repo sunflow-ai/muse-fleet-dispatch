@@ -40,14 +40,22 @@
 
 ---
 
-## 给 AI Agent 的一句话部署提示词（直接复制发送）
+## 部署前你需要准备什么（3 步完成）
 
-把下面这段话直接发给任意 AI Agent（Claude Code / Cursor / Codex / Antigravity 等），它会自动读取本仓库文档并引导你完成部署：
+在让 AI Agent 帮你部署之前，**人类只需要准备以下两样东西**，然后把下面的 Prompt 发给 AI 即可：
+
+1. **目标站点地址（`MESEE_URL`）**
+   - 你要接入的 Muse / Mesee 网页工作台地址（例如 `https://your-muse-site.com`），部署时会写入 `.env` 中的 `MESEE_URL="..."`（若同时接入 Hank 站点，可额外填写 `HANK_URL`）。
+2. **各账号的 Cookie 文件（`Netscape` 格式 `.txt`）**
+   - **推荐方式（浏览器导出）**：在电脑浏览器登录目标站点（`MESEE_URL`）后，使用浏览器扩展（如 **Get cookies.txt LOCALLY**）导出 **Netscape 格式** 的 Cookie 文本，按账号分别保存为 `agent-alpha.txt`、`agent-beta.txt`……（有几个 Muse 账号就导出几份，部署时放到 `web-auto/cookies/` 目录下）。
+   - **备选方式（有桌面环境）**：如果你在带图形界面的电脑上部署，也可以先不导出 Cookie，部署完成后运行 `python3 web-auto/web_auto.py --login`，在弹出的浏览器里手动登录一次即可。
+3. **把下面这段 Prompt 发给 AI Agent**
+   - 复制下方提示词发给任意 AI Agent（Claude Code / Cursor / Codex / Antigravity 等），顺手把你的 `MESEE_URL` 和 Cookie 文件路径告诉它：
 
 ```markdown
 请先阅读 https://github.com/sunflow-ai/muse-fleet-dispatch/blob/main/README.md ：
 1. 帮我理解这个项目是怎么实现「多个 Muse 账号在一个 Web 页面同时聊天与派发任务」的；
-2. 按文档步骤帮我克隆并部署起来，并告诉我现在需要我准备什么（如目标站点地址、Cookie 文件等）。
+2. 按文档步骤帮我克隆并部署起来，我的目标站点地址（MESEE_URL）和 Cookie 文件已准备好，请告诉我接下来把它们放哪里并完成启动。
 ```
 
 ---
