@@ -12,6 +12,8 @@
 
 ![派发台总览](docs/images/dispatch-console.png)
 
+![一对一对话](docs/images/hark-chat.png)
+
 <p align="center">
   十分钟上手 → <a href="#快速开始手动部署">快速开始</a>；不想自己配 → <a href="#部署前你需要准备什么只需准备-cookie">只需准备 Cookie，交给 AI Agent 部署</a>
 </p>
