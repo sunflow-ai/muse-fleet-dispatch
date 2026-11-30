@@ -1,0 +1,228 @@
+/* 调度面板 · 移动端聊天增强层（mx）样式。配合 mobile-chat.js，关闭方法见 js 头注释。 */
+
+/* ---- 全局触摸手感 ---- */
+html.mx-touch{-webkit-tap-highlight-color:transparent}
+html.mx-touch button,html.mx-touch a,html.mx-touch [role=button]{touch-action:manipulation}
+html.mx .scroll-thin.overflow-y-auto{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-bottom:12px}
+
+/* iOS Safari 键盘弹出：整体高度收到可视区，输入框贴住键盘、标题栏不被顶走 */
+html.mx-kb,html.mx-kb body{height:var(--mx-vvh)!important;overflow:hidden}
+html.mx-kb .h-dvh,html.mx-kb #root>div:first-child{height:var(--mx-vvh)!important;max-height:var(--mx-vvh)!important}
+
+/* ---- 气泡：按压 / 滑动 / 定位高亮 ---- */
+html.mx-touch .msg-in .rounded-2xl.select-text{-webkit-touch-callout:none;transition:transform .12s ease,filter .12s ease}
+html.mx .mx-pressed{transform:scale(.97);filter:brightness(.94)}
+html.mx .mx-swiping{-webkit-user-select:none;user-select:none;position:relative}
+html.mx .mx-swiping::before{content:"↩";position:absolute;left:-30px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--panel-2,#eee);color:var(--muted,#888);opacity:.5;transition:all .12s}
+html.mx .mx-armed::before{opacity:1;background:var(--accent,#2563eb);color:#fff;transform:scale(1.12)}
+@keyframes mx-flash{0%,100%{box-shadow:0 0 0 0 transparent}25%,70%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#2563eb) 45%,transparent)}}
+html.mx .mx-flash{animation:mx-flash 1.3s ease}
+
+/* ---- 引用条（输入框上方） ---- */
+.mx-reply{display:flex;align-items:stretch;gap:4px;margin:0 0 6px;border-radius:12px;background:var(--panel-2,#f3f3f1);
+  border-left:3px solid var(--accent,#2563eb);animation:mx-up .16s ease-out}
+.mx-reply-go{flex:1;min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:4px 10px;text-align:left;
+  background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.mx-reply-who{font-size:12px;font-weight:600;color:var(--accent,#2563eb)}
+.mx-reply-txt{font-size:12.5px;color:var(--muted,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-reply-x{flex:none;width:44px;min-height:44px;border:0;background:none;color:var(--muted,#888);font-size:22px;line-height:1;cursor:pointer;border-radius:12px}
+.mx-reply-x:active{background:var(--hover,rgba(0,0,0,.06))}
+
+/* ---- 气泡内引用块 ---- */
+.mx-q{display:block;margin:2px 0 6px;padding:4px 8px;border-left:3px solid currentColor;border-radius:6px;
+  background:rgba(255,255,255,.16);font-size:12.5px;line-height:1.4;cursor:pointer;opacity:.92;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.mx-q b{font-weight:600;margin-right:6px}
+.mx-q:active{opacity:.7}
+
+/* ---- 底部操作面板 ---- */
+.mx-sheet{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.mx-sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;transition:opacity .18s}
+.mx-sheet-card{position:absolute;left:8px;right:8px;bottom:0;margin:0 auto;max-width:520px;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;
+  background:var(--panel,#fff);color:var(--fg,#111);box-shadow:0 -8px 30px rgba(0,0,0,.18);
+  transform:translateY(105%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.mx-sheet.on{pointer-events:auto}.mx-sheet.on .mx-sheet-bg{opacity:1}.mx-sheet.on .mx-sheet-card{transform:none}
+.mx-sheet-head{display:flex;justify-content:space-between;gap:8px;padding:4px 6px 2px;font-size:12px;color:var(--muted,#888)}
+.mx-sheet-who{font-weight:600;color:var(--fg-2,inherit)}
+.mx-sheet-prev{margin:4px 6px 10px;font-size:13px;color:var(--muted,#777);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mx-sheet-acts{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--panel-2,#f4f4f2)}
+.mx-sheet-acts button,.mx-sheet-cancel{min-height:50px;border:0;background:none;color:inherit;font:inherit;font-size:16px;cursor:pointer}
+.mx-sheet-acts button+button{border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.mx-sheet-acts button:active,.mx-sheet-cancel:active{background:var(--hover,rgba(0,0,0,.06))}
+.mx-sheet-cancel{width:100%;margin-top:8px;border-radius:14px;background:var(--panel-2,#f4f4f2);font-weight:600}
+@media (min-width:768px){.mx-sheet-card{bottom:auto;top:50%;border-radius:18px;transform:translateY(-40%) scale(.96);opacity:0;padding-bottom:10px}
+  .mx-sheet.on .mx-sheet-card{transform:translateY(-50%);opacity:1}}
+
+/* ---- 代码块复制：代码块顶部一条标题栏（语言 + 复制），不压住代码 ---- */
+.mx-code{margin:6px 0;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:10px;overflow:hidden;background:var(--code-bg,var(--panel-2,#f6f6f4))}
+.mx-code-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px 10px;
+  border-bottom:1px solid var(--line,rgba(0,0,0,.08));font-size:11.5px;color:var(--faint,#888);font-family:var(--font-mono,ui-monospace,monospace)}
+.mx-code>pre{margin:0!important;border:0!important;border-radius:0!important;overflow-x:auto;padding:8px 10px}
+.mx-code-copy{min-height:30px;padding:0 10px;border-radius:7px;border:0;background:none;color:var(--muted,#666);font-size:12px;
+  font-family:var(--font-sans,inherit);cursor:pointer}
+html.mx-touch .mx-code-copy{min-height:36px;min-width:56px}
+.mx-code-copy:active,.mx-code-copy:hover{background:var(--hover,rgba(0,0,0,.06))}
+.mx-code-copy.ok{color:var(--ok,#16a34a)}
+
+/* ---- toast ---- */
+.mx-toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:2147483001;transform:translate(-50%,-16px);opacity:0;
+  padding:8px 14px;border-radius:999px;background:rgba(20,20,22,.88);color:#fff;font-size:13.5px;pointer-events:none;
+  transition:opacity .18s,transform .18s;max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 小屏 / 横屏 ---- */
+@media (max-width:767px){
+  /* 新消息胶囊：大一点、避开引用条和安全区 */
+  html.mx .absolute.bottom-3.left-1\/2.rounded-full{height:36px;padding:0 14px;bottom:10px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  html.mx textarea[enterkeyhint=send]{max-height:28vh!important}
+  .mx-sheet-card{max-height:92vh;overflow:auto}
+}
+@keyframes mx-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mx-sheet-card,.mx-sheet-bg,.mx-toast,.mx-reply,html.mx .mx-flash{transition:none!important;animation:none!important}}
+
+/* 深色主题：面板主题变量已覆盖，这里只补没有变量时的兜底 */
+html[data-theme=dark] .mx-sheet-bg{background:rgba(0,0,0,.5)}
+html[data-theme=dark] .mx-toast{background:rgba(237,237,236,.94);color:#111}
+
+/* ==================================================================
+ * 业界顶级开源 Markdown 排版增强 (GitHub Markdown CSS + Prose Typography)
+ * 解决 Tailwind layer base 重置导致的标题无大小、列表无圆点、段落紧缩无结构问题
+ * ================================================================== */
+.md {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--fg, #1f2328);
+  word-wrap: break-word;
+}
+.md > :first-child { margin-top: 0 !important; }
+.md > :last-child { margin-bottom: 0 !important; }
+
+/* 标题系统 (GitHub Typography 层级与间距) */
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6, .md .mdh {
+  margin-top: 22px !important;
+  margin-bottom: 10px !important;
+  font-weight: 650 !important;
+  line-height: 1.35 !important;
+  color: var(--fg, #1f2328) !important;
+  display: block !important;
+}
+.md h1 { font-size: 1.45em !important; border-bottom: 1px solid var(--line, #d0d7de) !important; padding-bottom: 0.3em !important; }
+.md h2 { font-size: 1.25em !important; border-bottom: 1px solid var(--line, #d0d7de) !important; padding-bottom: 0.25em !important; }
+.md h3 { font-size: 1.1em !important; color: var(--accent, #0969da) !important; }
+.md h4 { font-size: 1.0em !important; font-weight: 600 !important; }
+
+/* 段落与正文清晰度 */
+.md p {
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+  line-height: 1.72 !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 列表系统：彻底修复 Tailwind 将 list-style 重置为 none 的问题 */
+.md ul, .md ol {
+  margin-top: 6px !important;
+  margin-bottom: 12px !important;
+  padding-left: 1.7em !important;
+  display: block !important;
+}
+.md ul { list-style-type: disc !important; }
+.md ol { list-style-type: decimal !important; }
+.md ul ul, .md ol ul { list-style-type: circle !important; margin-bottom: 4px !important; }
+.md ul ol, .md ol ol { list-style-type: lower-latin !important; margin-bottom: 4px !important; }
+.md li {
+  margin-top: 3.5px !important;
+  margin-bottom: 3.5px !important;
+  line-height: 1.68 !important;
+  display: list-item !important;
+}
+.md li > p { margin-bottom: 4px !important; }
+
+/* 重点文字与加粗高亮 */
+.md strong, .md b {
+  font-weight: 650 !important;
+  color: var(--fg, #1f2328) !important;
+}
+
+/* 引用块 (Blockquote) */
+.md blockquote {
+  margin: 12px 0 !important;
+  padding: 8px 14px !important;
+  border-left: 3.5px solid var(--accent, #0969da) !important;
+  background: color-mix(in srgb, var(--accent, #0969da) 7%, transparent) !important;
+  border-radius: 0 8px 8px 0 !important;
+  color: var(--muted, #656d76) !important;
+}
+.md blockquote > :first-child { margin-top: 0 !important; }
+.md blockquote > :last-child { margin-bottom: 0 !important; }
+
+/* 表格系统 (GitHub GFM Table) */
+.md table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 14px 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  border: 1px solid var(--line, #d0d7de) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  display: table !important;
+}
+.md th, .md td {
+  padding: 8px 12px !important;
+  border: 1px solid var(--line, #d0d7de) !important;
+  text-align: left !important;
+}
+.md th {
+  background: var(--panel-2, #f6f8fa) !important;
+  font-weight: 600 !important;
+}
+.md tr:nth-child(even) {
+  background: color-mix(in srgb, var(--panel-2, #f6f8fa) 45%, transparent) !important;
+}
+.md tr:hover {
+  background: var(--hover, rgba(0,0,0,0.03)) !important;
+}
+
+/* 行内代码 */
+.md :not(pre) > code {
+  font-family: var(--font-mono, ui-monospace, monospace) !important;
+  font-size: 0.88em !important;
+  padding: 0.15em 0.4em !important;
+  border-radius: 5px !important;
+  background: color-mix(in srgb, var(--accent, #0969da) 8%, var(--panel-2, #f6f8fa)) !important;
+  border: 1px solid var(--line, #d0d7de) !important;
+  color: var(--accent, #0969da) !important;
+}
+
+/* 分割线 */
+.md hr {
+  height: 1px !important;
+  border: 0 !important;
+  background-color: var(--line, #d0d7de) !important;
+  margin: 18px 0 !important;
+}
+
+/* 深色模式适配 */
+html[data-theme=dark] .md {
+  color: var(--fg, #e6edf3);
+}
+html[data-theme=dark] .md h1,
+html[data-theme=dark] .md h2,
+html[data-theme=dark] .md h3,
+html[data-theme=dark] .md h4,
+html[data-theme=dark] .md strong,
+html[data-theme=dark] .md b {
+  color: var(--fg, #e6edf3) !important;
+}
+html[data-theme=dark] .md th {
+  background: var(--panel-2, #161b22) !important;
+}
+html[data-theme=dark] .md tr:nth-child(even) {
+  background: color-mix(in srgb, var(--panel-2, #161b22) 45%, transparent) !important;
+}
+

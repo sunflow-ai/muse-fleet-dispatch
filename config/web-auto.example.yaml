@@ -1,0 +1,17 @@
+# Target URL is read from environment variables (MESEE_URL / HANK_URL)
+mesee_url: ""
+profile_dir: "profile"
+cookies_file: "cookies/agent-alpha.txt"
+headless: true
+proxy: ""
+wait_after_send: 10
+
+# Browser fingerprint alignment
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+sec_ch_ua: '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"'
+sec_ch_ua_platform: '"Windows"'
+viewport:
+  width: 1920
+  height: 1080
+locale: "zh-CN"
+timezone_id: "Asia/Shanghai"

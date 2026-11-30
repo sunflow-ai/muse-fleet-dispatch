@@ -1,0 +1,16 @@
+{
+  "name": "调度 · 任务分发",
+  "short_name": "调度",
+  "description": "给 Tailnet 里的 agent 机器派任务、实时看回复、拍板决策",
+  "lang": "zh-CN",
+  "start_url": "../../../dispatch/",
+  "scope": "../../../dispatch/",
+  "display": "standalone",
+  "background_color": "#fbfbfa",
+  "theme_color": "#5b5bd6",
+  "icons": [
+    { "src": "../../icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../../icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

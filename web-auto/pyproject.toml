@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-auto"
+version = "0.2.0"
+description = "Industrial-grade anti-detection web automation SDK and CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "agent-alpha" }
+]
+dependencies = [
+    "patchright>=1.63.0",
+    "playwright-stealth>=2.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+daemon = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.0.0",
+]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+web-auto = "web_auto:main"
+web-daemon = "daemon:main"
+mesee-auto = "web_auto:main"
+mesee-daemon = "daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["web_client*", "mesee_client*"]

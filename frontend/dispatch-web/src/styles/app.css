@@ -1,0 +1,160 @@
+@import "tailwindcss" source("../");
+@source "../../node_modules/streamdown/dist/";
+
+/* 设计令牌：中性灰阶 + 一个强调色（与 /workbench、/studio 的 Hark 视觉一致）。深浅色都由 html[data-theme] 切换，首屏前内联脚本先定主题避免闪烁。 */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --bg: oklch(98.78% 0.0013 106.4); --panel: oklch(100.00% 0 0); --panel-2: oklch(97.26% 0.0026 106.4); --hover: oklch(95.46% 0.0027 106.4); --active: oklch(93.32% 0.0040 106.5); --line: rgb(0 0 0 / .08); --line-2: rgb(0 0 0 / .14); /* 发丝线：半透明黑，压在任何表面色上都成立 */
+  --fg: oklch(22.17% 0.0019 106.6); --fg-2: oklch(35.90% 0.0051 106.7); --muted: oklch(47.08% 0.0065 95.2); --faint: oklch(51.66% 0.0078 97.5);
+  --accent: oklch(54.03% 0.1841 278.3); --accent-fg: oklch(100.00% 0 0); --accent-soft: oklch(95.05% 0.0201 286.0); --accent-line: oklch(84.73% 0.0610 285.0);
+  --ok: oklch(50.82% 0.1249 151.6); --ok-soft: oklch(95.45% 0.0182 161.1); --warn: oklch(54.25% 0.1242 62.5); --warn-soft: oklch(96.17% 0.0237 79.7); --bad: oklch(54.63% 0.1815 28.6); --bad-soft: oklch(95.00% 0.0188 25.6); --run: oklch(51.37% 0.1727 260.2); --run-soft: oklch(94.99% 0.0195 260.2);
+  --me: oklch(54.03% 0.1841 278.3); --me-fg: oklch(100.00% 0 0); --hark: oklch(55.12% 0.1655 343.6); --hark-soft: oklch(94.87% 0.0208 337.7); --hark-ink: oklch(51.65% 0.1611 343.5); /* 小字（Hark 账号行）在选中行 --active 上也 ≥4.5:1；oklch(55.12% 0.1655 343.6) 只有 4.35 */
+  --ok-ink: oklch(46.25% 0.1141 151.4); --warn-ink: oklch(48.64% 0.1106 63.4); /* 小字状态（Hark 行「可中继本机 / 主账号需确认」）在 --active 上 ≥5.4:1；--ok/--warn 只有 4.49/4.27 */
+  --shadow: 0 1px 2px rgb(0 0 0 / .04), 0 4px 16px rgb(0 0 0 / .06); --shadow-lg: 0 8px 40px rgb(0 0 0 / .14);
+  --shadow-xs: 0 1px 0 rgb(0 0 0 / .04); --shadow-sm: 0 1px 2px rgb(0 0 0 / .05), 0 1px 1px rgb(0 0 0 / .03); /* 补回：A2 覆盖时丢失，组件仍在用 shadow-xs/sm */
+  --code-bg: oklch(97.26% 0.0026 106.4);
+  /* 令牌补全（组件早已引用、此前无定义）：强边线/悬停与墨色阶梯/遮罩/状态点/动效时长/焦点环 */
+  --line-strong: rgb(0 0 0 / .22); --accent-hover: oklch(50.50% 0.1841 278.3); --accent-ink: oklch(46.00% 0.1700 278.3);
+  --bad-ink: oklch(48.00% 0.1700 28.6); --bad-fg: oklch(100.00% 0 0); --warn-fg: oklch(100.00% 0 0); --run-ink: oklch(45.00% 0.1600 260.2);
+  --overlay: rgb(24 24 30 / .38);
+  --dot-ok: var(--ok); --dot-warn: var(--warn); --dot-bad: var(--bad); --dot-run: var(--run);
+  --dur-1: 150ms; --dur-2: 220ms; --dur-3: 320ms;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+[data-theme=dark] {
+  --bg: oklch(17.81% 0.0020 286.2); --panel: oklch(20.99% 0.0039 286.1); --panel-2: oklch(23.20% 0.0057 285.9); --hover: oklch(25.78% 0.0074 285.9); --active: oklch(28.70% 0.0090 285.8); --line: rgb(255 255 255 / .08); --line-2: rgb(255 255 255 / .15); /* 发丝线：半透明白（Linear 式深色表面阶梯，不靠阴影分层） */
+  --fg: oklch(94.58% 0.0013 106.4); --fg-2: oklch(85.37% 0.0041 106.5); --muted: oklch(75.31% 0.0085 98.9); --faint: oklch(68.20% 0.0087 98.9);
+  --accent: oklch(68.08% 0.1468 281.8); --accent-fg: oklch(17.43% 0.0227 283.8); --accent-soft: oklch(27.87% 0.0704 280.8); --accent-line: oklch(38.68% 0.1044 280.3);
+  --ok: oklch(73.09% 0.1411 156.7); --ok-soft: oklch(25.74% 0.0384 157.5); --warn: oklch(76.43% 0.1290 74.0); --warn-soft: oklch(25.74% 0.0338 75.0); --bad: oklch(70.89% 0.1496 26.4); --bad-soft: oklch(24.06% 0.0457 25.3); --run: oklch(72.50% 0.1431 259.3); --run-soft: oklch(25.70% 0.0599 263.8);
+  --me: oklch(54.53% 0.1812 278.5); --me-fg: oklch(100.00% 0 0); --hark: oklch(73.90% 0.1373 341.1); --hark-soft: oklch(25.90% 0.0480 340.1); --hark-ink: oklch(73.90% 0.1373 341.1); --ok-ink: oklch(73.09% 0.1411 156.7); --warn-ink: oklch(76.43% 0.1290 74.0);
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .35); --shadow-lg: 0 8px 40px rgb(0 0 0 / .6);
+  --shadow-xs: 0 1px 0 rgb(0 0 0 / .3); --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  --code-bg: oklch(19.21% 0.0040 286.0);
+  --line-strong: rgb(255 255 255 / .24); --accent-hover: oklch(71.50% 0.1468 281.8); --accent-ink: oklch(78.00% 0.1200 281.8);
+  --bad-ink: oklch(76.00% 0.1300 26.4); --bad-fg: oklch(20.00% 0.0400 26.4); --warn-fg: oklch(22.00% 0.0500 74.0); --run-ink: oklch(78.00% 0.1100 259.3);
+  --overlay: rgb(0 0 0 / .55);
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-panel-2: var(--panel-2); --color-hover: var(--hover); --color-active: var(--active);
+  --color-line: var(--line); --color-line-2: var(--line-2); --color-fg: var(--fg); --color-fg-2: var(--fg-2); --color-muted: var(--muted); --color-faint: var(--faint);
+  --color-accent: var(--accent); --color-accent-fg: var(--accent-fg); --color-accent-soft: var(--accent-soft); --color-accent-line: var(--accent-line);
+  --color-ok: var(--ok); --color-ok-soft: var(--ok-soft); --color-warn: var(--warn); --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad); --color-bad-soft: var(--bad-soft); --color-run: var(--run); --color-run-soft: var(--run-soft);
+  --color-me: var(--me); --color-me-fg: var(--me-fg); --color-hark: var(--hark); --color-hark-soft: var(--hark-soft); --color-hark-ink: var(--hark-ink); --color-ok-ink: var(--ok-ink); --color-warn-ink: var(--warn-ink); --color-code: var(--code-bg);
+  --color-line-strong: var(--line-strong); --color-accent-hover: var(--accent-hover); --color-accent-ink: var(--accent-ink);
+  --color-bad-ink: var(--bad-ink); --color-bad-fg: var(--bad-fg); --color-warn-fg: var(--warn-fg); --color-run-ink: var(--run-ink);
+  --color-dot-ok: var(--dot-ok); --color-dot-warn: var(--dot-warn); --color-dot-bad: var(--dot-bad); --color-dot-run: var(--dot-run);
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Twemoji Mozilla";
+  /* 动效令牌（Kowalski/Linear 规范）：进入用强 ease-out，位移用 ease-in-out 变体；时长 按钮 .15 / 弹层 .2 / 菜单 .16 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  --shadow-xs: var(--shadow-xs); --shadow-sm: var(--shadow-sm); --shadow-card: var(--shadow); --shadow-pop: var(--shadow-lg);
+  /* 字号阶梯：全站只许这 7 档（微标签/次要正文/正文/行标题/弹窗标题/页标题/大数字），同一层级一个字号一个字重。 */
+  --text-caption: 11px; --text-caption--line-height: 1.35;
+  --text-body-sm: 12px; --text-body-sm--line-height: 1.45;
+  --text-body: 13px; --text-body--line-height: 1.5;
+  --text-body-lg: 14px; --text-body-lg--line-height: 1.5;
+  --text-title: 15px; --text-title--line-height: 1.35;
+  --text-headline: 17px; --text-headline--line-height: 1.3;
+  --text-display: 22px; --text-display--line-height: 1.2;
+}
+/* 标题档轻微负字距（text-* 工具类只管字号/行高，字距在这里统一收口） */
+.text-title { letter-spacing: -0.01em; }
+.text-headline { letter-spacing: -0.014em; }
+.text-display { letter-spacing: -0.02em; }
+
+html, body, #root { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overscroll-behavior-y: none; }
+::selection { background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+button { -webkit-tap-highlight-color: transparent; }
+.tnum { font-variant-numeric: tabular-nums; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 10px; height: 10px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background-color: var(--line-strong); }
+/* 输入框占位只占一行（超出省略），自动长高按真实内容算（Composer 在用） */
+.composer-ta::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+.h-dvh-safe { height: 100dvh; }
+
+/* 触控设备：可点区域至少 44px（WCAG 2.5.5 / Apple HIG） */
+@media (pointer: coarse) {
+  .tap { min-height: 44px; min-width: 44px; }
+}
+
+/* Markdown 正文 */
+.md { overflow-wrap: anywhere; word-break: break-word; }
+.md > * + * { margin-top: .55em; }
+.md h1, .md h2, .md h3, .md h4, .md h5, .md h6 { font-weight: 600; line-height: 1.3; margin-top: .9em; }
+.md h1 { font-size: 1.18em; } .md h2 { font-size: 1.1em; } .md h3 { font-size: 1.04em; } .md h4, .md h5, .md h6 { font-size: 1em; }
+.md ul, .md ol { padding-left: 1.35em; } .md ul { list-style: disc; } .md ol { list-style: decimal; }
+.md li + li { margin-top: .2em; } .md li.sub { margin-left: 1.2em; list-style: circle; }
+.md a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--accent-line); }
+.md blockquote { border-left: 3px solid var(--line-2); padding-left: .8em; color: var(--muted); }
+.md :not(pre) > code { font-family: var(--font-mono); font-size: .88em; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: .05em .35em; }
+.md hr { border: 0; border-top: 1px solid var(--line); }
+.md p.mono { font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap; }
+.md p { white-space: pre-wrap; }
+.md table { border-collapse: collapse; font-size: 13px; }
+.md th, .md td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.md th { background: var(--panel-2); font-weight: 600; }
+.md [data-streamdown="table-wrapper"] { border: 0; background: transparent; padding: 0; margin: 0; border-radius: 0; box-shadow: none; }
+.md details { border: 1px solid var(--line); border-radius: 8px; padding: .45em .85em; background: var(--panel-2); font-size: 13px; }
+.md summary { cursor: pointer; font-weight: 500; }
+/* 移动端增强层 mobile-chat.css（构建外，带 !important）把行内代码 / h3 染成 --accent：小字对比度不足，这里用 --accent-ink 覆盖 */
+.md :not(pre) > code { color: var(--accent-ink) !important; }
+.md h3 { color: var(--accent-ink) !important; }
+
+/* highlight.js 主题（轻量自定义，跟随深浅色） */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #8250df; } .hljs-string, .hljs-attr { color: #0a7f4f; }
+.hljs-number, .hljs-literal { color: #b35900; } .hljs-comment { color: var(--faint); font-style: italic; } .hljs-title, .hljs-section { color: #1f5fbf; }
+.hljs-meta, .hljs-variable { color: #a1345f; }
+[data-theme=dark] .hljs-keyword, [data-theme=dark] .hljs-selector-tag, [data-theme=dark] .hljs-built_in { color: #c4a5ff; }
+[data-theme=dark] .hljs-string, [data-theme=dark] .hljs-attr { color: #7ee2a8; } [data-theme=dark] .hljs-number, [data-theme=dark] .hljs-literal { color: #ffb86b; }
+[data-theme=dark] .hljs-title, [data-theme=dark] .hljs-section { color: #8ab4ff; } [data-theme=dark] .hljs-meta, [data-theme=dark] .hljs-variable { color: #ff8fb8; }
+
+/* 动画 */
+@keyframes dsp-pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes dsp-dot { 0%, 80%, 100% { transform: translateY(0); opacity: .35 } 40% { transform: translateY(-3px); opacity: 1 } }
+@keyframes dsp-shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+.shimmer-text { background: linear-gradient(90deg, var(--muted) 25%, var(--fg) 50%, var(--muted) 75%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: dsp-shimmer 1.6s linear infinite; }
+@keyframes dsp-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+@keyframes dsp-fade { from { opacity: 0 } to { opacity: 1 } }
+/* 浮层动效：只动 opacity 与独立的 scale 属性——弹窗居中靠 Tailwind v4 的 translate 属性，动 transform/scale 互不干扰，不会把居中打掉。 */
+@keyframes dsp-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes dsp-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes dsp-pop-in { from { opacity: 0; scale: .97 } to { opacity: 1; scale: 1 } }
+@keyframes dsp-pop-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: .98 } }
+@keyframes dsp-menu-in { from { opacity: 0; scale: .96 } to { opacity: 1; scale: 1 } }
+@keyframes dsp-menu-out { from { opacity: 1; scale: 1 } to { opacity: 0; scale: .97 } }
+@keyframes dsp-drawer-in { from { opacity: 0; transform: translateX(-16px) } to { opacity: 1; transform: none } }
+@keyframes dsp-drawer-out { from { opacity: 1; transform: none } to { opacity: 0; transform: translateX(-16px) } }
+/* 补回：手机底部抽屉（dialog-impl 在用）与运行中光环（misc / LiveViewport 在用） */
+@keyframes dsp-sheet-in { from { transform: translateY(100%) } to { transform: none } }
+@keyframes dsp-sheet-out { from { transform: none } to { transform: translateY(100%) } }
+@keyframes dsp-ping { 0% { transform: scale(1); opacity: .55 } 80%, 100% { transform: scale(2.4); opacity: 0 } }
+.dot-live { position: relative; }
+.dot-live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: dsp-ping 2s var(--ease-out) infinite; }
+.anim-pulse { animation: dsp-pulse 1.6s ease-in-out infinite; }
+.typing i { display: inline-block; width: 6px; height: 6px; border-radius: 9px; background: var(--faint); margin: 0 2px; animation: dsp-dot 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
+.sk { background: linear-gradient(90deg, var(--hover) 25%, var(--active) 37%, var(--hover) 63%); background-size: 400% 100%; animation: dsp-shimmer 1.4s ease infinite; border-radius: 8px; }
+.msg-in { animation: dsp-in .2s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .dot-live::after { display: none; }
+}
+
+/* sonner 跟随令牌 */
+[data-sonner-toaster] { --normal-bg: var(--panel); --normal-text: var(--fg); --normal-border: var(--line-2); --border-radius: 12px; font-family: var(--font-sans); }
+[data-sonner-toast] { box-shadow: var(--shadow-lg) !important; font-size: 13px !important; padding: 12px 14px !important; }
+[data-sonner-toast][data-type=success] [data-icon] { color: var(--ok); }
+[data-sonner-toast][data-type=error] [data-icon] { color: var(--bad); }
+[data-sonner-toast][data-type=warning] [data-icon] { color: var(--warn); }
+[data-sonner-toast] [data-close-button] { background: var(--panel) !important; border-color: var(--line-2) !important; color: var(--muted) !important; }

@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "default_machine": "agent-alpha",
+  "machines": [
+    {
+      "id": "agent-alpha",
+      "display_name": "agent-alpha",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-alpha.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true
+    },
+    {
+      "id": "hark",
+      "display_name": "hark",
+      "platform": "hark",
+      "url": "https://hark.example.com",
+      "cookie_file": "cookies/hark.txt",
+      "account": "agent-hark@example.com",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "bois",
+      "instabox_machine_id": "m_example_box_2",
+      "daemon_routes": {
+        "primary": "http://198.51.100.12:8920",
+        "fallback": "http://127.0.0.1:8922"
+      }
+    },
+    {
+      "id": "agent-gamma",
+      "display_name": "agent-gamma",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-gamma.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "edge-box-1",
+      "instabox_machine_id": "m_example_box_1",
+      "daemon_routes": {
+        "primary": "http://198.51.100.11:8920",
+        "fallback": "http://127.0.0.1:8921"
+      }
+    },
+    {
+      "id": "agent-epsilon",
+      "display_name": "agent-epsilon",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-epsilon.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "edge-box-3",
+      "instabox_machine_id": "m_example_box_3",
+      "daemon_routes": {
+        "primary": "http://198.51.100.13:8920",
+        "fallback": "http://127.0.0.1:8923"
+      }
+    },
+    {
+      "id": "agent-zeta",
+      "display_name": "agent-zeta",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-zeta.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "edge-box-3",
+      "instabox_machine_id": "m_example_box_3",
+      "daemon_routes": {
+        "primary": "http://198.51.100.13:8920",
+        "fallback": "http://127.0.0.1:8923"
+      }
+    },
+    {
+      "id": "agent-beta",
+      "display_name": "agent-beta",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-beta.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true
+    },
+    {
+      "id": "agent-delta",
+      "display_name": "agent-delta",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-delta.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "edge-box-1",
+      "instabox_machine_id": "m_example_box_1",
+      "daemon_routes": {
+        "primary": "http://198.51.100.11:8920",
+        "fallback": "http://127.0.0.1:8921"
+      }
+    }
+  ]
+}

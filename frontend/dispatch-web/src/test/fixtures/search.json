@@ -1,0 +1,94 @@
+{
+  "q": "磁盘",
+  "turns": [
+    {
+      "id": "tsk_b9cb1d3a197e",
+      "thread_id": "tsk_178c2feaa56c",
+      "machine_id": "muse-3",
+      "title": "muse-3 磁盘",
+      "status": "running",
+      "created_at": "2026-11-06T14:06:35+08:00"
+    },
+    {
+      "id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "status": "running",
+      "created_at": "2026-11-06T14:06:35+08:00"
+    }
+  ],
+  "events": [
+    {
+      "id": 23,
+      "turn_id": "tsk_b9cb1d3a197e",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "progress",
+      "machine_id": "muse-3",
+      "title": "muse-3 磁盘",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "muse-3 正在看磁盘"
+    },
+    {
+      "id": 21,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "child",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "…machine_id\": \"muse-3\", \"title\": \"muse-3 磁盘\"}"
+    },
+    {
+      "id": 14,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "blocks",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "…_id\": \"f_b2a1e8f3406f0f06\", \"caption\": \"磁盘截图（卡片）\"}, {\"type\": \"file\", \"file_id\": \"f_30e5db76553f5223\"}]}"
+    },
+    {
+      "id": 7,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "file",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "…6f0f06\", \"status\": \"ready\", \"caption\": \"磁盘截图\"}"
+    },
+    {
+      "id": 6,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "blocks",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "…itle\": \"3 项检查\", \"markdown\": \"## 结论\\n\\n- 磁盘 /data 偏高\\n- 内存正常\\n- 无失败服务\\n\\n- 细节第 0 条\\n- 细节第 1 条\\n- 细节第 2 条\\n- 细节第 3 条\\n- 细节第 …"
+    },
+    {
+      "id": 4,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "output",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "**磁盘**：`/` 用了 61%，`/data` 用了 **82%**。  | 挂载点 | 已用 | 总量 | |---|---:|---:| | / | 61% |…"
+    },
+    {
+      "id": 3,
+      "turn_id": "tsk_178c2feaa56c",
+      "thread_id": "tsk_178c2feaa56c",
+      "kind": "progress",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "snippet": "收到，开始检查磁盘 1/3"
+    }
+  ],
+  "files": []
+}

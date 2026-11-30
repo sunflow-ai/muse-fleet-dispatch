@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "default_machine": "agent-alpha",
+  "machines": [
+    {
+      "id": "agent-alpha",
+      "display_name": "Agent Alpha (Local)",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-alpha.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true
+    },
+    {
+      "id": "agent-beta",
+      "display_name": "Agent Beta (Edge Node 1)",
+      "platform": "mesee",
+      "url": "$MESEE_URL",
+      "cookie_file": "cookies/agent-beta.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true,
+      "instabox_box": "edge-box-1",
+      "instabox_machine_id": "m_example_box_1",
+      "daemon_routes": {
+        "primary": "http://198.51.100.11:8920",
+        "fallback": "http://127.0.0.1:8921"
+      }
+    }
+  ]
+}

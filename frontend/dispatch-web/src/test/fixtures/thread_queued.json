@@ -1,0 +1,45 @@
+{
+  "thread_id": "tsk_def4b790e825",
+  "turns": [
+    {
+      "id": "tsk_def4b790e825",
+      "machine_id": "agent-zeta",
+      "title": "排队中的会话",
+      "prompt": "[测试] 排队消息",
+      "status": "queued",
+      "created_by": "人:内网",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "claimed_by": null,
+      "claimed_at": null,
+      "lease_until": null,
+      "started_at": null,
+      "finished_at": null,
+      "cancel_requested": false,
+      "result_summary": null,
+      "error": null,
+      "thread_id": "tsk_def4b790e825",
+      "parent_id": null,
+      "kind": "task",
+      "depth": 0,
+      "delegated_by": null,
+      "awaiting": false,
+      "agent_live": false,
+      "rt_live_at": null,
+      "rt_cursor": null,
+      "phase": "queued",
+      "events": [
+        {
+          "id": 38,
+          "turn_id": "tsk_def4b790e825",
+          "seq": 1,
+          "kind": "system",
+          "text": "消息已发送，等待 agent-zeta 处理",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        }
+      ],
+      "decisions": {}
+    }
+  ],
+  "cursor": 60,
+  "generated_at": "2026-11-06T14:06:36+08:00"
+}

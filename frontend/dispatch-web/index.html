@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="调度">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>调度 · 浏览器自动化</title>
+<link rel="icon" type="image/png" href="../static/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../static/icons/apple-touch-icon.png">
+<link rel="manifest" href="../static/dispatch/app/manifest.webmanifest" crossorigin="use-credentials">
+<script>
+  // 主题与 /studio、/workbench 共用 localStorage「hark-theme」= system | light | dark（旧键 wb-theme 兜底），先定主题避免闪烁
+  (function(){var m="system";try{m=localStorage.getItem("hark-theme")||localStorage.getItem("wb-theme")||"system"}catch(e){}var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.style.colorScheme=d?"dark":"light";})();
+  // 首屏数据提前发（只 GET、同源、带 cookie），JS 下载期间并行；直达具体会话时同步预取该会话尾窗
+  (function(){try{var o={credentials:"same-origin"};var p=(location.pathname.indexOf("/workbench")===0)?"/workbench/api":"../api";var pre={m:fetch(p+"/v1/dispatch/machines",o).catch(function(){return null}),th:fetch(p+"/v1/dispatch/threads",o).catch(function(){return null}),s:fetch(p+"/session",o).catch(function(){return null})};var h=(location.hash||"").match(/#\/t\/([^/?#]+)/);if(h&&h[1]){pre.cur_th=fetch(p+"/v1/dispatch/threads/"+encodeURIComponent(h[1])+"?tail=10",o).catch(function(){return null});}window.__DSP_PRE=pre;}catch(e){}})();
+</script>
+<style>
+  /* 首屏骨架（JS 到之前就画，和正式布局同尺寸、同令牌色，避免跳动与闪色） */
+  html,body{margin:0;height:100%;background:#fbfbfc;color:#111113;font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+  html[data-theme=dark],html[data-theme=dark] body{background:#0d0d0f;color:#ededef}
+  #boot{display:flex;height:100%}#boot .a{width:240px;border-right:1px solid #e8e8ec;background:#f6f6f7}#boot .b{width:44px;border-right:1px solid #e8e8ec;background:#fff}#boot .c{flex:1}
+  #boot h1{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0 0 12px;font-weight:600}
+  #boot h1:before{content:"调";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:linear-gradient(140deg,#5b5bd6,#9b4fd6);color:#fff;font-size:12px}
+  html[data-theme=dark] #boot .a{background:#111113;border-color:#24242a}html[data-theme=dark] #boot .b{background:#141417;border-color:#24242a}
+  @media (max-width:1023px){#boot .a{width:60px}#boot h1{font-size:0;margin-left:18px}}@media (max-width:767px){#boot .a,#boot .b{display:none}}
+</style>
+  <!-- 移动端聊天增强层（Hark 2026-11-07，独立于 React 构建；?mx=0 关闭）。重新构建/部署 index.html 时请保留这两行 -->
+  <link rel="stylesheet" href="../static/dispatch/mobile-chat.css?v=20261113b">
+  <script defer src="../static/dispatch/mobile-chat.js?v=20261113b"></script>
+</head>
+<body>
+<div id="root"><div id="boot" aria-hidden="true"><div class="a"><h1>调度</h1></div><div class="b"></div><div class="c"></div></div></div>
+<noscript>调度面板需要启用 JavaScript。</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

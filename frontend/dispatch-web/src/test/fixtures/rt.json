@@ -1,0 +1,18 @@
+{
+ "ok": true,
+ "version": "rt-1.0 (2026-11-06)",
+ "cursor": 60,
+ "sse_open": 0,
+ "sse_max": 32,
+ "longpoll_open": 0,
+ "longpoll_max": 64,
+ "waits_total": 2,
+ "open_decisions": 4,
+ "uptime_s": 1,
+ "transports": [
+  "sse",
+  "longpoll",
+  "poll"
+ ],
+ "wait_max_s": 25
+}

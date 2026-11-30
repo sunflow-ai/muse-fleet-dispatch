@@ -1,0 +1,29 @@
+{
+  "rich": "tsk_178c2feaa56c",
+  "msg_res": {
+    "ok": true,
+    "mode": "in_session",
+    "thread_id": "tsk_178c2feaa56c",
+    "note": "已直接送达正在执行的 agent",
+    "turn_id": "tsk_178c2feaa56c"
+  },
+  "files": {
+    "png": "f_b2a1e8f3406f0f06",
+    "png2": "f_846754b62752c701",
+    "png3": "f_f2976e0702e77d53",
+    "pdf": "f_30e5db76553f5223",
+    "md": "f_1083d981a56a0189",
+    "json": "f_bf8814eb8c1a2290",
+    "py": "f_290d62c84119bc30"
+  },
+  "relay": "tsk_e6556806d13e",
+  "child": "tsk_b9cb1d3a197e",
+  "approval": "tsk_76c09b66cf7b",
+  "done": "tsk_e5b6f9537ca1",
+  "failed": "tsk_965824f0086f",
+  "queued": "tsk_def4b790e825",
+  "archived": "tsk_3d14addb8bb7",
+  "deleted": "tsk_5e84085b5541",
+  "bad_upload": "HTTP 400：不支持的文件类型（只收图片 png/jpeg/gif/webp、PDF、文本/代码、zip/office）",
+  "attach": "tsk_73433ba68ecd"
+}

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+config/machines.json
+config/web-auto.yaml
+web-auto/config.yaml
+web-auto/cookies/
+web-auto/profile*/
+web-auto/screenshots/
+web-auto/downloads/
+web-auto/monitor-state/
+*.txt
+!web-auto/requirements.txt
+
+# Runtime data & databases
+data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pid
+*.lock
+
+# Frontend
+frontend/dispatch-web/node_modules/
+frontend/dispatch-web/dist/
+frontend/dispatch-web/results/
+frontend/dispatch-web/tsconfig.tsbuildinfo
+static/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

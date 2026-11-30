@@ -1,0 +1,338 @@
+{
+  "thread_id": "tsk_178c2feaa56c",
+  "turns": [
+    {
+      "id": "tsk_178c2feaa56c",
+      "machine_id": "hatch",
+      "title": "例行巡检 · 磁盘与内存",
+      "prompt": "[测试] 例行巡检：看看磁盘和内存，必要时让 Hark 帮忙确认 🙏",
+      "status": "running",
+      "created_by": "人:内网",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "claimed_by": "hatch",
+      "claimed_at": "2026-11-06T14:06:35+08:00",
+      "lease_until": "2026-11-06T14:09:35+08:00",
+      "started_at": "2026-11-06T14:06:35+08:00",
+      "finished_at": null,
+      "cancel_requested": false,
+      "result_summary": null,
+      "error": null,
+      "thread_id": "tsk_178c2feaa56c",
+      "parent_id": null,
+      "kind": "task",
+      "depth": 0,
+      "delegated_by": null,
+      "awaiting": true,
+      "agent_live": true,
+      "rt_live_at": "2026-11-06T14:06:35+08:00",
+      "rt_cursor": 5,
+      "phase": "input_required",
+      "events": [
+        {
+          "id": 1,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 1,
+          "kind": "system",
+          "text": "消息已发送，等待 hatch 处理",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 2,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 2,
+          "kind": "system",
+          "text": "hatch 已处理，开始执行",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 3,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 3,
+          "kind": "progress",
+          "text": "收到，开始检查磁盘 1/3",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 4,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 4,
+          "kind": "output",
+          "text": "**磁盘**：`/` 用了 61%，`/data` 用了 **82%**。\n\n| 挂载点 | 已用 | 总量 |\n|---|---:|---:|\n| / | 61% | 512G |\n| /data | 82% | 2T |\n\n详见 https://example.com/disk-report",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 5,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 5,
+          "kind": "user",
+          "text": "再看下内存 🙏 <b>不要</b>改任何东西 & 引号\"'",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 6,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 6,
+          "kind": "blocks",
+          "text": "{\"text\": \"内存情况如下\", \"blocks\": [{\"type\": \"table\", \"title\": \"内存\", \"columns\": [\"项\", \"值\"], \"rows\": [[\"used\", \"41G\"], [\"free\", \"18G\"], [\"swap\", \"1.8G\"]], \"note\": \"内存充足\"}, {\"type\": \"code\", \"lang\": \"bash\", \"title\": \"命令\", \"code\": \"free -g\\ndf -h /data\"}, {\"type\": \"code\", \"lang\": \"text\", \"title\": \"超长输出\", \"code\": \"line 0000: \\nline 0001: x\\nline 0002: xx\\nline 0003: xxx\\nline 0004: xxxx\\nline 0005: xxxxx\\nline 0006: xxxxxx\\nline 0007: xxxxxxx\\nline 0008: xxxxxxxx\\nline 0009: xxxxxxxxx\\nline 0010: xxxxxxxxxx\\nline 0011: xxxxxxxxxxx\\nline 0012: xxxxxxxxxxxx\\nline 0013: xxxxxxxxxxxxx\\nline 0014: xxxxxxxxxxxxxx\\nline 0015: xxxxxxxxxxxxxxx\\nline 0016: xxxxxxxxxxxxxxxx\\nline 0017: xxxxxxxxxxxxxxxxx\\nline 0018: xxxxxxxxxxxxxxxxxx\\nline 0019: xxxxxxxxxxxxxxxxxxx\\nline 0020: xxxxxxxxxxxxxxxxxxxx\\nline 0021: xxxxxxxxxxxxxxxxxxxxx\\nline 0022: xxxxxxxxxxxxxxxxxxxxxx\\nline 0023: xxxxxxxxxxxxxxxxxxxxxxx\\nline 0024: xxxxxxxxxxxxxxxxxxxxxxxx\\nline 0025: xxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0026: xxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0027: xxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0028: xxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0029: xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0030: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0031: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0032: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0033: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0034: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0035: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0036: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0037: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0038: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0039: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0040: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0041: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0042: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0043: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0044: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0045: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0046: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0047: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0048: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0049: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0050: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0051: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0052: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0053: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0054: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0055: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0056: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0057: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0058: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0059: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0060: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0061: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0062: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0063: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0064: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0065: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0066: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0067: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0068: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0069: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0070: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0071: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0072: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0073: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0074: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0075: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0076: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0077: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0078: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0079: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0080: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0081: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0082: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0083: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0084: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0085: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0086: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0087: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0088: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0089: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0090: \\nline 0091: x\\nline 0092: xx\\nline 0093: xxx\\nline 0094: xxxx\\nline 0095: xxxxx\\nline 0096: xxxxxx\\nline 0097: xxxxxxx\\nline 0098: xxxxxxxx\\nline 0099: xxxxxxxxx\\nline 0100: xxxxxxxxxx\\nline 0101: xxxxxxxxxxx\\nline 0102: xxxxxxxxxxxx\\nline 0103: xxxxxxxxxxxxx\\nline 0104: xxxxxxxxxxxxxx\\nline 0105: xxxxxxxxxxxxxxx\\nline 0106: xxxxxxxxxxxxxxxx\\nline 0107: xxxxxxxxxxxxxxxxx\\nline 0108: xxxxxxxxxxxxxxxxxx\\nline 0109: xxxxxxxxxxxxxxxxxxx\\nline 0110: xxxxxxxxxxxxxxxxxxxx\\nline 0111: xxxxxxxxxxxxxxxxxxxxx\\nline 0112: xxxxxxxxxxxxxxxxxxxxxx\\nline 0113: xxxxxxxxxxxxxxxxxxxxxxx\\nline 0114: xxxxxxxxxxxxxxxxxxxxxxxx\\nline 0115: xxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0116: xxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0117: xxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0118: xxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0119: xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0120: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0121: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0122: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0123: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0124: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0125: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0126: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0127: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0128: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0129: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0130: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0131: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0132: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0133: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0134: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0135: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0136: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0137: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0138: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0139: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0140: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0141: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0142: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0143: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0144: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0145: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0146: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0147: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0148: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0149: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0150: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0151: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0152: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0153: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0154: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0155: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0156: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0157: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0158: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0159: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0160: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0161: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0162: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0163: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0164: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0165: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0166: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0167: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0168: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0169: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0170: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0171: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0172: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0173: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0174: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0175: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0176: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0177: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0178: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0179: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0180: \\nline 0181: x\\nline 0182: xx\\nline 0183: xxx\\nline 0184: xxxx\\nline 0185: xxxxx\\nline 0186: xxxxxx\\nline 0187: xxxxxxx\\nline 0188: xxxxxxxx\\nline 0189: xxxxxxxxx\\nline 0190: xxxxxxxxxx\\nline 0191: xxxxxxxxxxx\\nline 0192: xxxxxxxxxxxx\\nline 0193: xxxxxxxxxxxxx\\nline 0194: xxxxxxxxxxxxxx\\nline 0195: xxxxxxxxxxxxxxx\\nline 0196: xxxxxxxxxxxxxxxx\\nline 0197: xxxxxxxxxxxxxxxxx\\nline 0198: xxxxxxxxxxxxxxxxxx\\nline 0199: xxxxxxxxxxxxxxxxxxx\\nline 0200: xxxxxxxxxxxxxxxxxxxx\\nline 0201: xxxxxxxxxxxxxxxxxxxxx\\nline 0202: xxxxxxxxxxxxxxxxxxxxxx\\nline 0203: xxxxxxxxxxxxxxxxxxxxxxx\\nline 0204: xxxxxxxxxxxxxxxxxxxxxxxx\\nline 0205: xxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0206: xxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0207: xxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0208: xxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0209: xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0210: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0211: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0212: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0213: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0214: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0215: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0216: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0217: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0218: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0219: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0220: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0221: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0222: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0223: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0224: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0225: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0226: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0227: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0228: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0229: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0230: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0231: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0232: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0233: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0234: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0235: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0236: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0237: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0238: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0239: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0240: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0241: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0242: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0243: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0244: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0245: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0246: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0247: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0248: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0249: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0250: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0251: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0252: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0253: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0254: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0255: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0256: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0257: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0258: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0259: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0260: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0261: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0262: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0263: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0264: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0265: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0266: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0267: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0268: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0269: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0270: \\nline 0271: x\\nline 0272: xx\\nline 0273: xxx\\nline 0274: xxxx\\nline 0275: xxxxx\\nline 0276: xxxxxx\\nline 0277: xxxxxxx\\nline 0278: xxxxxxxx\\nline 0279: xxxxxxxxx\\nline 0280: xxxxxxxxxx\\nline 0281: xxxxxxxxxxx\\nline 0282: xxxxxxxxxxxx\\nline 0283: xxxxxxxxxxxxx\\nline 0284: xxxxxxxxxxxxxx\\nline 0285: xxxxxxxxxxxxxxx\\nline 0286: xxxxxxxxxxxxxxxx\\nline 0287: xxxxxxxxxxxxxxxxx\\nline 0288: xxxxxxxxxxxxxxxxxx\\nline 0289: xxxxxxxxxxxxxxxxxxx\\nline 0290: xxxxxxxxxxxxxxxxxxxx\\nline 0291: xxxxxxxxxxxxxxxxxxxxx\\nline 0292: xxxxxxxxxxxxxxxxxxxxxx\\nline 0293: xxxxxxxxxxxxxxxxxxxxxxx\\nline 0294: xxxxxxxxxxxxxxxxxxxxxxxx\\nline 0295: xxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0296: xxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0297: xxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0298: xxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0299: xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0300: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0301: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0302: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0303: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0304: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0305: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0306: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0307: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0308: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0309: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0310: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0311: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0312: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0313: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0314: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0315: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0316: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0317: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0318: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0319: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0320: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0321: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0322: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0323: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0324: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0325: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0326: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0327: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0328: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0329: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0330: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0331: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0332: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0333: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0334: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0335: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0336: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0337: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0338: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0339: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0340: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0341: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0342: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0343: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0344: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0345: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0346: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0347: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0348: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0349: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0350: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0351: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0352: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0353: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0354: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0355: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0356: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0357: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0358: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0359: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0360: \\nline 0361: x\\nline 0362: xx\\nline 0363: xxx\\nline 0364: xxxx\\nline 0365: xxxxx\\nline 0366: xxxxxx\\nline 0367: xxxxxxx\\nline 0368: xxxxxxxx\\nline 0369: xxxxxxxxx\\nline 0370: xxxxxxxxxx\\nline 0371: xxxxxxxxxxx\\nline 0372: xxxxxxxxxxxx\\nline 0373: xxxxxxxxxxxxx\\nline 0374: xxxxxxxxxxxxxx\\nline 0375: xxxxxxxxxxxxxxx\\nline 0376: xxxxxxxxxxxxxxxx\\nline 0377: xxxxxxxxxxxxxxxxx\\nline 0378: xxxxxxxxxxxxxxxxxx\\nline 0379: xxxxxxxxxxxxxxxxxxx\\nline 0380: xxxxxxxxxxxxxxxxxxxx\\nline 0381: xxxxxxxxxxxxxxxxxxxxx\\nline 0382: xxxxxxxxxxxxxxxxxxxxxx\\nline 0383: xxxxxxxxxxxxxxxxxxxxxxx\\nline 0384: xxxxxxxxxxxxxxxxxxxxxxxx\\nline 0385: xxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0386: xxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0387: xxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0388: xxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0389: xxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0390: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0391: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0392: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0393: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0394: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0395: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0396: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0397: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0398: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\nline 0399: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}, {\"type\": \"summary\", \"title\": \"巡检摘要\", \"subtitle\": \"3 项检查\", \"markdown\": \"## 结论\\n\\n- 磁盘 /data 偏高\\n- 内存正常\\n- 无失败服务\\n\\n- 细节第 0 条\\n- 细节第 1 条\\n- 细节第 2 条\\n- 细节第 3 条\\n- 细节第 4 条\\n- 细节第 5 条\\n- 细节第 6 条\\n- 细节第 7 条\\n- 细节第 8 条\\n- 细节第 9 条\\n- 细节第 10 条\\n- 细节第 11 条\\n- 细节第 12 条\\n- 细节第 13 条\\n- 细节第 14 条\\n- 细节第 15 条\\n- 细节第 16 条\\n- 细节第 17 条\\n- 细节第 18 条\\n- 细节第 19 条\\n- 细节第 20 条\\n- 细节第 21 条\\n- 细节第 22 条\\n- 细节第 23 条\\n- 细节第 24 条\\n- 细节第 25 条\\n- 细节第 26 条\\n- 细节第 27 条\\n- 细节第 28 条\\n- 细节第 29 条\"}, {\"type\": \"link\", \"title\": \"Grafana 面板\", \"url\": \"https://grafana.example.com/d/abc\", \"role\": \"监控\", \"description\": \"过去 24 小时的磁盘曲线\"}, {\"type\": \"kv\", \"title\": \"机器信息\", \"items\": [{\"label\": \"内核\", \"value\": \"6.8.0\"}, {\"label\": \"负载\", \"value\": \"0.42\"}]}, {\"type\": \"callout\", \"tone\": \"warn\", \"title\": \"注意\", \"text\": \"/data 超过 80%，建议清理旧日志\"}, {\"type\": \"progress\", \"title\": \"子步骤\", \"steps\": [{\"label\": \"磁盘\", \"status\": \"done\"}, {\"label\": \"内存\", \"status\": \"done\"}, {\"label\": \"服务\", \"status\": \"running\", \"detail\": \"systemctl --failed\"}, {\"label\": \"网络\", \"status\": \"todo\"}, {\"label\": \"GPU\", \"status\": \"skipped\"}, {\"label\": \"RAID\", \"status\": \"failed\", \"detail\": \"mdadm 不可用\"}]}, {\"type\": \"approval\", \"title\": \"清理计划\", \"fields\": [{\"label\": \"删除\", \"value\": \"/data/logs/*.gz（30 天前）\"}, {\"label\": \"释放\", \"value\": \"约 120G\"}], \"note\": \"仅展示\"}, {\"type\": \"mystery_widget\", \"title\": \"未来的卡片\", \"foo\": [1, 2, 3]}]}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 7,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 7,
+          "kind": "file",
+          "text": "{\"id\": \"f_b2a1e8f3406f0f06\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"disk.png\", \"size\": 6742, \"mime\": \"image/png\", \"kind\": \"image\", \"meta\": {\"w\": 1600, \"h\": 900}, \"source\": \"agent\", \"sha256\": \"d988b5d516aa2c90053dc33e9ad0deb517265828696a0fc5c27d20b11b7256d3\", \"url\": \"/api/v1/dispatch/files/f_b2a1e8f3406f0f06\", \"status\": \"ready\", \"caption\": \"磁盘截图\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 8,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 8,
+          "kind": "file",
+          "text": "{\"id\": \"f_846754b62752c701\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"mem.png\", \"size\": 1287, \"mime\": \"image/png\", \"kind\": \"image\", \"meta\": {\"w\": 400, \"h\": 300}, \"source\": \"agent\", \"sha256\": \"f03ff8037345dcf80a3d195bbe3c353edfc5e960d167c94f1aeaca5c275232ba\", \"url\": \"/api/v1/dispatch/files/f_846754b62752c701\", \"status\": \"ready\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 9,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 9,
+          "kind": "file",
+          "text": "{\"id\": \"f_f2976e0702e77d53\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"cpu.png\", \"size\": 1464, \"mime\": \"image/png\", \"kind\": \"image\", \"meta\": {\"w\": 300, \"h\": 500}, \"source\": \"agent\", \"sha256\": \"8d1c1f10cfb8e264c4d35fc3413c15e81195daa10893cef9605085d2cd91890a\", \"url\": \"/api/v1/dispatch/files/f_f2976e0702e77d53\", \"status\": \"ready\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 10,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 10,
+          "kind": "file",
+          "text": "{\"id\": \"f_30e5db76553f5223\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"report.pdf\", \"size\": 3545, \"mime\": \"application/pdf\", \"kind\": \"pdf\", \"meta\": {\"pages\": 12}, \"source\": \"agent\", \"sha256\": \"1d3dc2b5738b6626f5b54178b5a47bd6dcae2a80511e65394b4542dcf2d73dd7\", \"url\": \"/api/v1/dispatch/files/f_30e5db76553f5223\", \"status\": \"ready\", \"caption\": \"巡检报告\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 11,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 11,
+          "kind": "file",
+          "text": "{\"id\": \"f_1083d981a56a0189\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"notes.md\", \"size\": 43, \"mime\": \"text/markdown\", \"kind\": \"text\", \"meta\": {}, \"source\": \"agent\", \"sha256\": \"9a1afb9fe6934c8caac5d7a887bb2a235b0457619ecb78715d5781e686c280ce\", \"url\": \"/api/v1/dispatch/files/f_1083d981a56a0189\", \"status\": \"ready\", \"caption\": \"Markdown 笔记\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 12,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 12,
+          "kind": "file",
+          "text": "{\"id\": \"f_bf8814eb8c1a2290\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"data.json\", \"size\": 62, \"mime\": \"application/json\", \"kind\": \"text\", \"meta\": {}, \"source\": \"agent\", \"sha256\": \"211a8291bd522830caa6eb72e14d952f51ee60ecda3d56214add3594260f0090\", \"url\": \"/api/v1/dispatch/files/f_bf8814eb8c1a2290\", \"status\": \"ready\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 13,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 13,
+          "kind": "file",
+          "text": "{\"id\": \"f_290d62c84119bc30\", \"turn_id\": \"tsk_178c2feaa56c\", \"name\": \"run.py\", \"size\": 70, \"mime\": \"text/plain\", \"kind\": \"text\", \"meta\": {}, \"source\": \"agent\", \"sha256\": \"bfe4a2ab915da199f1611462147b3751f1cbd4bc0afcbe6f00d39df4d4474708\", \"url\": \"/api/v1/dispatch/files/f_290d62c84119bc30\", \"status\": \"ready\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 14,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 14,
+          "kind": "blocks",
+          "text": "{\"text\": \"附件卡片\", \"blocks\": [{\"type\": \"image\", \"file_id\": \"f_b2a1e8f3406f0f06\", \"caption\": \"磁盘截图（卡片）\"}, {\"type\": \"file\", \"file_id\": \"f_30e5db76553f5223\"}]}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 16,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 15,
+          "kind": "child",
+          "text": "{\"child_id\": \"tsk_e6556806d13e\", \"machine_id\": \"hatch\", \"title\": \"Hark：请帮我确认 Grafana 上 /data 曲线，回复 ok\", \"relay\": \"hark\", \"session\": \"https://hark.com/chat/abc123\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 21,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 16,
+          "kind": "child",
+          "text": "{\"child_id\": \"tsk_b9cb1d3a197e\", \"machine_id\": \"muse-3\", \"title\": \"muse-3 磁盘\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 26,
+          "turn_id": "tsk_178c2feaa56c",
+          "seq": 17,
+          "kind": "decision",
+          "text": "{\"v\": 2, \"qid\": \"q0f32ef1b\", \"decision_id\": \"dec_8b013f04689d\", \"question\": \"下一步怎么做？\", \"options\": [{\"id\": \"a\", \"label\": \"收尾\", \"detail\": \"生成报告\"}, {\"id\": \"b\", \"label\": \"再查网络\"}, {\"id\": \"c\", \"label\": \"清理 /data\"}], \"allow_text\": true, \"expires_at\": \"2026-11-06T15:06:35+08:00\", \"expires_ts\": 1793948795.8110478, \"from\": \"hatch\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        }
+      ],
+      "decisions": {
+        "q0f32ef1b": {
+          "status": "open",
+          "option_id": null,
+          "label": null,
+          "text": null,
+          "expires_at": "2026-11-06T15:06:35+08:00",
+          "follow_up_turn_id": null
+        }
+      }
+    },
+    {
+      "id": "tsk_e6556806d13e",
+      "machine_id": "hatch",
+      "title": "Hark：请帮我确认 Grafana 上 /data 曲线，回复 ok",
+      "prompt": "请帮我确认 Grafana 上 /data 曲线，回复 ok",
+      "status": "running",
+      "created_by": "机器:hatch",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "claimed_by": "hatch",
+      "claimed_at": "2026-11-06T14:06:35+08:00",
+      "lease_until": null,
+      "started_at": "2026-11-06T14:06:35+08:00",
+      "finished_at": null,
+      "cancel_requested": false,
+      "result_summary": null,
+      "error": null,
+      "thread_id": "tsk_178c2feaa56c",
+      "parent_id": "tsk_178c2feaa56c",
+      "kind": "relay",
+      "depth": 1,
+      "delegated_by": "hatch",
+      "awaiting": true,
+      "agent_live": true,
+      "rt_live_at": "2026-11-06T14:06:35+08:00",
+      "rt_cursor": 14,
+      "relay": {
+        "target": "hark",
+        "session": "https://hark.com/chat/abc123",
+        "timeout_s": 900,
+        "via": "hatch"
+      },
+      "phase": "input_required",
+      "events": [
+        {
+          "id": 15,
+          "turn_id": "tsk_e6556806d13e",
+          "seq": 1,
+          "kind": "system",
+          "text": "Hark 中继：由 hatch 在浏览器里转述给 Hark（会话 https://hark.com/chat/abc123）；900 秒无回写判超时",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 17,
+          "turn_id": "tsk_e6556806d13e",
+          "seq": 2,
+          "kind": "relay_progress",
+          "text": "已发给 Hark",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 18,
+          "turn_id": "tsk_e6556806d13e",
+          "seq": 3,
+          "kind": "relay",
+          "text": "我看了曲线，/data 在过去 7 天**线性增长**。",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 19,
+          "turn_id": "tsk_e6556806d13e",
+          "seq": 4,
+          "kind": "decision",
+          "text": "{\"v\": 2, \"qid\": \"qc95b6d2e\", \"decision_id\": \"dec_d9047817847b\", \"question\": \"要不要我顺便看下 /var？\", \"options\": [{\"id\": \"y\", \"label\": \"要\"}, {\"id\": \"n\", \"label\": \"不用\"}], \"allow_text\": true, \"expires_at\": null, \"expires_ts\": null, \"from\": \"hatch\", \"source\": \"hark\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        }
+      ],
+      "decisions": {
+        "qc95b6d2e": {
+          "status": "open",
+          "option_id": null,
+          "label": null,
+          "text": null,
+          "expires_at": null,
+          "follow_up_turn_id": null
+        }
+      }
+    },
+    {
+      "id": "tsk_b9cb1d3a197e",
+      "machine_id": "muse-3",
+      "title": "muse-3 磁盘",
+      "prompt": "[测试] 在 muse-3 上也看下磁盘\n\n（这是 hatch 在会话 tsk_178c2feaa56c「例行巡检 · 磁盘与内存」中委托给你的子会话。你的回复、进度、决策卡片和结果会实时出现在用户的会话里，并回传给委托方。需要用户拍板请发决策卡片，不要只发文字问。）",
+      "status": "running",
+      "created_by": "机器:hatch",
+      "created_at": "2026-11-06T14:06:35+08:00",
+      "claimed_by": "muse-3",
+      "claimed_at": "2026-11-06T14:06:35+08:00",
+      "lease_until": "2026-11-06T14:09:35+08:00",
+      "started_at": "2026-11-06T14:06:35+08:00",
+      "finished_at": null,
+      "cancel_requested": false,
+      "result_summary": null,
+      "error": null,
+      "thread_id": "tsk_178c2feaa56c",
+      "parent_id": "tsk_178c2feaa56c",
+      "kind": "child",
+      "depth": 1,
+      "delegated_by": "hatch",
+      "awaiting": true,
+      "agent_live": true,
+      "rt_live_at": "2026-11-06T14:06:35+08:00",
+      "rt_cursor": 22,
+      "phase": "input_required",
+      "events": [
+        {
+          "id": 20,
+          "turn_id": "tsk_b9cb1d3a197e",
+          "seq": 1,
+          "kind": "system",
+          "text": "由 hatch 委托（父会话 tsk_178c2feaa56c），等待 muse-3 处理",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 22,
+          "turn_id": "tsk_b9cb1d3a197e",
+          "seq": 2,
+          "kind": "system",
+          "text": "muse-3 已处理，开始执行",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 23,
+          "turn_id": "tsk_b9cb1d3a197e",
+          "seq": 3,
+          "kind": "progress",
+          "text": "muse-3 正在看磁盘",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 24,
+          "turn_id": "tsk_b9cb1d3a197e",
+          "seq": 4,
+          "kind": "output",
+          "text": "muse-3：`/` 用了 33%",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        },
+        {
+          "id": 25,
+          "turn_id": "tsk_b9cb1d3a197e",
+          "seq": 5,
+          "kind": "decision",
+          "text": "{\"v\": 2, \"qid\": \"q8824e8f8\", \"decision_id\": \"dec_385bde2b0780\", \"question\": \"muse-3 要清理 /tmp 吗？\", \"options\": [{\"id\": \"a\", \"label\": \"清理\"}, {\"id\": \"b\", \"label\": \"先不\"}], \"allow_text\": true, \"expires_at\": \"2026-11-06T15:06:35+08:00\", \"expires_ts\": 1793948795.806534, \"from\": \"muse-3\"}",
+          "created_at": "2026-11-06T14:06:35+08:00"
+        }
+      ],
+      "decisions": {
+        "q8824e8f8": {
+          "status": "open",
+          "option_id": null,
+          "label": null,
+          "text": null,
+          "expires_at": "2026-11-06T15:06:35+08:00",
+          "follow_up_turn_id": null
+        }
+      }
+    }
+  ],
+  "cursor": 60,
+  "generated_at": "2026-11-06T14:06:36+08:00"
+}

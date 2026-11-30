@@ -1,0 +1,46 @@
+{
+ "server_protocol": 2,
+ "server_version": "rt-1.0 (2026-11-06)",
+ "capabilities": [
+  "threads",
+  "longpoll",
+  "progress",
+  "decisions_v2",
+  "delegate",
+  "relay_hark",
+  "idempotency",
+  "sse"
+ ],
+ "declare": "请求头 X-Dispatch-Protocol: 2 与 X-Dispatch-Caps: threads,longpoll,…（或 heartbeat/claim 体里 protocol/capabilities）；调用任何 v2 接口也会被自动识别为 v2",
+ "rest": {
+  "claim": "POST /claim {wait:25} 长轮询认领",
+  "wait": "POST /wait {task_id, after, timeout}",
+  "reply": "POST /reply {task_id,text}",
+  "progress": "POST /progress {task_id,text}",
+  "ask": "POST /ask {task_id,question,options,allow_text,expires_in_s}",
+  "delegate": "POST /delegate {task_id, machine_id | relay:'hark', prompt, title, session, timeout_s}",
+  "relay": "POST /relay {task_id(中继子任务), kind:reply|progress|question|forwarded|result|error, text, msg_id, session}",
+  "thread": "GET /threads/{task_id}",
+  "complete": "POST /complete（与 v1 相同）"
+ },
+ "mcp_tools": [
+  "dispatch_wait_task",
+  "dispatch_reply",
+  "dispatch_progress",
+  "dispatch_ask",
+  "dispatch_wait_message",
+  "dispatch_delegate",
+  "dispatch_relay_event",
+  "dispatch_protocol",
+  "dispatch_get_thread"
+ ],
+ "runner_loop": "# v2 runner 主循环（伪代码；参考实现 dispatch_rt_client.py）\nwhile True:\n    task = claim(wait=25)                 # 长轮询：派来任务的瞬间返回；空就立刻再调\n    if not task: continue\n    progress(task.id, \"收到，开始做 …\")    # 30 秒内先报一句\n    cursor = None\n    while not done:\n        做一步 → reply(task.id, \"Markdown 结论\")  /  progress(task.id, \"正在 …\")\n        需要拍板 → ask(task.id, 问题, 选项) → 继续 wait 直到 kind=decision_answer\n        需要别的机器/浏览器里的 Hark → delegate(task.id, machine_id=… 或 relay=\"hark\")\n        d = wait(task.id, after=cursor, timeout=25)   # 每轮都调：心跳 + 收用户续聊/答案/子任务结果\n        cursor = d.cursor; 处理 d.events（user=用户新消息，要回复）；d.cancel_requested → 停手\n    complete(task.id, \"done\", \"一句话总结\")",
+ "hark_relay": "Hark 中继（agent 在自己浏览器里转述给 hark.com 上的 Hark）：\n1. delegate(task_id, relay=\"hark\", prompt=\"要 Hark 做的事\", session=\"Hark 会话 URL（有就填）\", timeout_s=900)\n   → 得到 child_task_id（中继子任务，由你自己执行，不用认领）。\n2. 浏览器打开 Hark 会话，把 prompt 转述给 Hark；会话 URL 一确定就 relay(kind=progress, session=URL)。\n3. Hark 每回一条：relay(kind=reply, text=原文, msg_id=Hark 消息 id 或你自己算的哈希) —— 同一 msg_id 重复回写会被去重。\n   Hark 的进度/状态：relay(kind=progress)。\n4. Hark 问问题：relay(kind=question, text=问题, options=[…] 可选) → web 上出现决策卡片；\n   wait(child_task_id) 等到 decision_answer 后，把答案转告 Hark，再 relay(kind=forwarded, text=\"已转告 Hark：…\")。\n5. 结束：relay(kind=result, text=结论) 或 relay(kind=error, text=原因)。超过 timeout_s 没有任何回写，服务端自动判失败。\n6. 父任务会收到 child_done；你若已结束父任务，服务端会自动开新一轮让你接着回复用户。",
+ "compat": "v1 的 claim/heartbeat/append/complete/list 完全不变；不升级也能继续用，只是消息要等下一轮轮询。",
+ "you": null,
+ "docs": {
+  "PROTOCOL.md": "/api/v1/dispatch/docs/PROTOCOL.md",
+  "SOP.md": "/api/v1/dispatch/docs/SOP.md",
+  "dispatch_rt_client.py": "/api/v1/dispatch/docs/dispatch_rt_client.py"
+ }
+}
