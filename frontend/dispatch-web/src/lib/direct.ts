@@ -2,7 +2,7 @@
 // /api/chat）用的令牌与 base URL。配置来自 workbench 后端 /api/dispatch/direct-config
 // （同源 + 登录双重门禁），只存内存、不进 localStorage、不打日志（令牌值绝不出现
 // 在任何输出里）。取不到配置（未登录、端点未部署、网络失败）时返回 null，调用方
-// 走原有后端网关路径；bases 里没有的账号（252 本机 agent-alpha/agent-beta）同样走后端。
+// 走原有后端网关路径；bases 里没有的账号（controller 本机 agent-alpha/agent-beta）同样走后端。
 //
 // 熔断保护（v2 毫秒体验）：直连失败（超时或网络错误）达到 2 次后自动熔断 60 秒，
 // 期间 directFor 返回 null 毫秒级回退至后端 SSH 隧道网关，彻底杜绝无谓的公网超时等待。
@@ -106,7 +106,7 @@ export interface DirectViewportResult {
 
 /**
  * 直连拉取视口截图（2026-11-18）：
- * 盒子账号直接从美西节点拉取 scale=0.5&quality=35&fmt=webp 轻量快照，砍掉 252 中间折返；
+ * 盒子账号直接从美西节点拉取 scale=0.5&quality=35&fmt=webp 轻量快照，砍掉 controller 中间折返；
  * 支持 ETag / 304 条件请求，未变动时不下载图片。
  * 成功返回 { status, blob?, etag? }；非直连账号、熔断中或网络异常时返回 null，调用方回退网关。
  */

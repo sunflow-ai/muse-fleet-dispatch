@@ -40,7 +40,7 @@ describe("会话行与计数", () => {
     expect(anchorRows([...rows, row("t-arch", "agent-alpha", 99, { archived: true })], pass).get("agent-alpha")).toBe("t-new");
   });
   it("透传机器只在代表行亮圆点，旧 turn 游标不再算", () => {
-    const lu = buildLiveCtx(rows, pass, { agent-alpha: { latest: "m2", generating: false } }, { agent-alpha: "m1" });
+    const lu = buildLiveCtx(rows, pass, { "agent-alpha": { latest: "m2", generating: false } }, { "agent-alpha": "m1" });
     expect(isUnread(rows[0]!, {}, lu)).toBe(false);
     expect(isUnread(rows[1]!, {}, lu)).toBe(true);
     expect(isUnread(rows[2]!, {}, lu)).toBe(true); // 非透传机器沿用旧逻辑（游标 5 > 0）
@@ -48,7 +48,7 @@ describe("会话行与计数", () => {
     expect(unreadCount(rows, {}, "agent-alpha", lu)).toBe(1);
   });
   it("透传机器没有会话行时也计一个未读", () => {
-    const lu = buildLiveCtx([], new Set(["agent-gamma"]), { agent-gamma: { latest: "m2", generating: false } }, { agent-gamma: "m1" });
+    const lu = buildLiveCtx([], new Set(["agent-gamma"]), { "agent-gamma": { latest: "m2", generating: false } }, { "agent-gamma": "m1" });
     expect(unreadCount([], {}, undefined, lu)).toBe(1);
     expect(unreadCount([], {}, "agent-alpha", lu)).toBe(0);
   });
@@ -59,27 +59,27 @@ describe("useLive store", () => {
   it("首次见到机器以当前最新为基线，之后 id 变了即未读，看了记已读", () => {
     const s = useLive.getState();
     s.apply("agent-zeta", { msgs: [a("m1")], changed: true, generating: false, version: "v1" });
-    expect(useLive.getState().seen.agent-zeta).toBe("m1");
+    expect(useLive.getState().seen["agent-zeta"]).toBe("m1");
     s.apply("agent-zeta", { msgs: [a("m1"), u("u2"), a("m2")], changed: true, generating: false, version: "v2" });
-    expect(isLiveUnread(useLive.getState().state.agent-zeta, useLive.getState().seen.agent-zeta)).toBe(true);
+    expect(isLiveUnread(useLive.getState().state["agent-zeta"], useLive.getState().seen["agent-zeta"])).toBe(true);
     useLive.getState().markSeen("agent-zeta");
-    expect(useLive.getState().seen.agent-zeta).toBe("m2");
-    expect(JSON.parse(localStorage.getItem("dispatch-live-seen") ?? "{}").agent-zeta).toBe("m2");
+    expect(useLive.getState().seen["agent-zeta"]).toBe("m2");
+    expect(JSON.parse(localStorage.getItem("dispatch-live-seen") ?? "{}")["agent-zeta"]).toBe("m2");
   });
   it("0 条消息不清最新与已读；changed=false 只更新 generating", () => {
     const s = useLive.getState();
     s.apply("agent-gamma", { msgs: [a("m1")], changed: true, generating: false });
     s.apply("agent-gamma", { msgs: [], changed: true, generating: false });
-    expect(useLive.getState().state.agent-gamma?.latest).toBe("m1");
-    expect(useLive.getState().seen.agent-gamma).toBe("m1");
+    expect(useLive.getState().state["agent-gamma"]?.latest).toBe("m1");
+    expect(useLive.getState().seen["agent-gamma"]).toBe("m1");
     s.apply("agent-gamma", { msgs: [], changed: false, generating: true });
-    expect(useLive.getState().state.agent-gamma).toEqual({ latest: "m1", generating: true });
+    expect(useLive.getState().state["agent-gamma"]).toEqual({ latest: "m1", generating: true });
   });
   it("生成中不记已读", () => {
     const s = useLive.getState();
     s.apply("agent-alpha", { msgs: [a("m1")], changed: true, generating: false });
     s.apply("agent-alpha", { msgs: [a("m1"), a("m2")], changed: true, generating: true });
     useLive.getState().markSeen("agent-alpha");
-    expect(useLive.getState().seen.agent-alpha).toBe("m1");
+    expect(useLive.getState().seen["agent-alpha"]).toBe("m1");
   });
 });

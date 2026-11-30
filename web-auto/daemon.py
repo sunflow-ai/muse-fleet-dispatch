@@ -109,7 +109,7 @@ _mount_exhausted_logged: Dict[str, float] = {}  # acc -> 已记过"预算耗尽"
 
 # 跳过预热的账号（环境变量 WEB_AUTO_SKIP_WARMUP，逗号分隔，大小写不敏感）：
 # 已迁移到其他机器（InstaBox）的账号不在本 daemon 预热，避免重启后重复拉起
-# 浏览器。留空 = 全部预热（旧行为）。252 上由 systemd drop-in 设定本变量。
+# 浏览器。留空 = 全部预热（旧行为）。controller 上由 systemd drop-in 设定本变量。
 SKIP_WARMUP_ACCOUNTS = frozenset(
     a.strip().lower()
     for a in os.environ.get("WEB_AUTO_SKIP_WARMUP", "").split(",")
@@ -233,9 +233,9 @@ class AccountMigratedError(Exception):
     """账号已迁移至其他机器：本 daemon 拒绝为其初始化浏览器。
 
     2026-11-17 09:43 实证：WEB_AUTO_SKIP_WARMUP 只拦启动预热，/api/status
-    等 handler 在 peek_client 为空时调 get_client，照样在 252 上拉起已迁移
+    等 handler 在 peek_client 为空时调 get_client，照样在 controller 上拉起已迁移
     账号的浏览器（hark GPU 89% 空转）。用户原则「原创拉了就不能重复拉」——
-    跳过名单内的账号，252 上任何路径都不得初始化。
+    跳过名单内的账号，controller 上任何路径都不得初始化。
     """
 
     def __init__(self, account: str):
@@ -251,7 +251,7 @@ def _is_migrated(account: Optional[str] = None) -> bool:
     复用启动预热同一 env 与同一解析（模块常量 SKIP_WARMUP_ACCOUNTS，
     import 时读 WEB_AUTO_SKIP_WARMUP、逗号分隔、大小写不敏感）；空名单时
     恒 False，行为与改动前完全一致（盒子侧未设该变量，防护是 no-op）。
-    回滚某账号到 252 时从名单去掉即解开防护（见 rollback-runbook.md）。
+    回滚某账号到 controller 时从名单去掉即解开防护（见 rollback-runbook.md）。
     """
     return normalize_account(account) in SKIP_WARMUP_ACCOUNTS
 
@@ -1116,7 +1116,7 @@ async def lifespan(app: FastAPI):
                 for fname in sorted(os.listdir(cookies_dir)):
                     if fname.endswith(".txt") and not fname.startswith("."):
                         stem = fname[:-4]
-                        if stem in ("bois", "cookies"):
+                        if stem in ("edge-box-2", "cookies"):
                             continue
                         if stem not in warm_accounts:
                             warm_accounts.append(stem)
@@ -1187,7 +1187,7 @@ async def _account_migrated_handler(request: Request, exc: AccountMigratedError)
 _background_tasks: set = set()
 
 # CORS 只放行工作台面板来源。daemon 无鉴权，`allow_origins=["*"]` + 凭据会让
-# 252 本机浏览器里打开的任意网站都能驱动它发消息/执行 JS。实测面板前端并不直连
+# controller 本机浏览器里打开的任意网站都能驱动它发消息/执行 JS。实测面板前端并不直连
 # 8920（经 workbench 后端 live_gateway/web_daemon 代理），这里是纵深防御；如未来
 # 有工作台页面需要直连，把它的来源加进下面这个列表，不要改回 "*"。
 _DEFAULT_CORS = "http://127.0.0.1:8080,http://localhost:8080"
@@ -1450,7 +1450,7 @@ async def list_accounts():
     uvicorn main_loop 的 asyncio.sleep(0.1) 即以
     "Task got Future attached to a different loop" 崩溃进程；
     三台 InstaBox 当天因此共崩溃 20 余次（截至 21:57 计 24 次）。
-    252 用 patchright 1.63.0，其 _sync 的 _set_running_loop 不在
+    controller 用 patchright 1.63.0，其 _sync 的 _set_running_loop 不在
     finally 里，调用失败时不污染，故只表现为 logged_in 恒为 false
     而不崩溃。
     修复：登录探测走账号专有执行线程（run_for_account），2 秒超时后

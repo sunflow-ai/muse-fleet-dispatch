@@ -56,8 +56,8 @@ def test_machines_ssot_daemon_routes_and_fleet_boxes():
     assert "edge-box-1" in box_map
     assert "agent-gamma" in box_map["edge-box-1"]
     assert "agent-delta" in box_map["edge-box-1"]
-    assert "bois" in box_map
-    assert "hark" in box_map["bois"]
+    assert "edge-box-2" in box_map
+    assert "hark" in box_map["edge-box-2"]
     assert "edge-box-3" in box_map
     assert "agent-zeta" in box_map["edge-box-3"]
     assert "edge-box-4" in box_map

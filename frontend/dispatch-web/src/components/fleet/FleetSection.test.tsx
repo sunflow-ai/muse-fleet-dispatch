@@ -24,7 +24,7 @@ describe("FleetSection（随 Overview 一起渲染）", () => {
   it("四张卡按服务端顺序出现：冷却最前，其次按剩余升序", async () => {
     renderApp("/");
     const cards = await screen.findAllByTestId("fleet-box");
-    expect(cards.map((c) => c.getAttribute("data-box-id"))).toEqual(["edge-box-1", "edge-box-3", "bois", "edge-box-4"]);
+    expect(cards.map((c) => c.getAttribute("data-box-id"))).toEqual(["edge-box-1", "edge-box-3", "edge-box-2", "edge-box-4"]);
   });
 
   it("冷却卡：恢复时间 + 冷却剩余 + 账号不可达（不是已登出）", async () => {
@@ -42,12 +42,12 @@ describe("FleetSection（随 Overview 一起渲染）", () => {
   it("运行卡：进度条宽度 + 剩余时间 + 账号已登录", async () => {
     renderApp("/");
     const cards = await screen.findAllByTestId("fleet-box");
-    const edge-box-3 = within(cards[1] as HTMLElement);
-    const bar = edge-box-3.getByRole("progressbar");
+    const edgeBox3 = within(cards[1] as HTMLElement);
+    const bar = edgeBox3.getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBe("98");
-    expect(edge-box-3.getByText(/剩余 5 分钟/)).toBeTruthy();
-    expect(edge-box-3.getByText("agent-zeta")).toBeTruthy();
-    expect(edge-box-3.getAllByText("已登录")).toHaveLength(2);
+    expect(edgeBox3.getByText(/剩余 5 分钟/)).toBeTruthy();
+    expect(edgeBox3.getByText("agent-zeta")).toBeTruthy();
+    expect(edgeBox3.getAllByText("已登录")).toHaveLength(2);
   });
 
   it("无 daemon 账号的盒子显示占位文案", async () => {

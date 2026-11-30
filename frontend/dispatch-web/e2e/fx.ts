@@ -1,4 +1,4 @@
-// Playwright 夹具：每个 worker 起一个与 252 同构的 harness（线上同 md5 的 dispatch.py + rt 三模块），灌好全类型数据；
+// Playwright 夹具：每个 worker 起一个与 controller 同构的 harness（线上同 md5 的 dispatch.py + rt 三模块），灌好全类型数据；
 // agent(...) 用机器令牌直接调机器侧接口，模拟 v2/v1 runner 发回复、进度、决策、委托、Hark 中继。
 import { test as base, expect, type APIRequestContext, type Page, type BrowserContext } from "@playwright/test";
 import { spawn, type ChildProcess } from "node:child_process";

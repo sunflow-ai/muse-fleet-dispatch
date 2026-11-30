@@ -32,7 +32,7 @@ def _running_entry(started, max_run):
 
 def test_running_box_math():
     started = NOW - timedelta(minutes=60)
-    v = F.box_view("bois", ["hark"], _running_entry(started, 120), NOW, _fake_fetch(["hark"]))
+    v = F.box_view("edge-box-2", ["hark"], _running_entry(started, 120), NOW, _fake_fetch(["hark"]))
     assert v["state"] == "running"
     assert v["state_label"] == "运行中"
     assert v["max_run_min"] == 120
@@ -72,7 +72,7 @@ def test_paused_box():
                            "runStartedAt": None, "maxRunMinutes": 120,
                            "cooldownUntil": None},
              "last_decision": "wait"}
-    v = F.box_view("bois", ["hark"], entry, NOW, _fake_fetch(["hark"]))
+    v = F.box_view("edge-box-2", ["hark"], entry, NOW, _fake_fetch(["hark"]))
     assert v["state"] == "paused"
     assert v["state_label"] == "已暂停"
 
@@ -90,11 +90,11 @@ def test_sort_cooling_first_then_running_by_remaining():
                                                         "runStartedAt": None, "maxRunMinutes": 480,
                                                         "cooldownUntil": _iso(NOW + timedelta(minutes=5))},
                                           "last_decision": "cooling"}, NOW, {}),
-        F.box_view("bois", [], _running_entry(NOW - timedelta(minutes=110), 120), NOW, {}),
+        F.box_view("edge-box-2", [], _running_entry(NOW - timedelta(minutes=110), 120), NOW, {}),
         F.box_view("edge-box-4", [], None, NOW, {}),
     ]
     ordered = sorted(boxes, key=F._sort_key)
-    assert [b["id"] for b in ordered] == ["edge-box-1", "bois", "edge-box-3", "edge-box-4"]
+    assert [b["id"] for b in ordered] == ["edge-box-1", "edge-box-2", "edge-box-3", "edge-box-4"]
 
 
 def test_account_view_unreachable_vs_logged_out():
@@ -119,7 +119,7 @@ def test_parse_iso_and_fmt():
 
 def test_status_full_response(tmp_path):
     state = {
-        "bois": _running_entry(NOW - timedelta(minutes=60), 120),
+        "edge-box-2": _running_entry(NOW - timedelta(minutes=60), 120),
         "edge-box-3": _running_entry(NOW - timedelta(minutes=30), 240),
         "edge-box-1": {"last_seen": {"at": _iso(NOW), "state": "suspended",
                                          "runStartedAt": None, "maxRunMinutes": 480,
@@ -134,8 +134,8 @@ def test_status_full_response(tmp_path):
     assert res["warning"] is None
     assert res["state_file"]["ok"] is True
     assert res["updated_at"] == "11-16 23:40:00"
-    # 冷却最前；运行中按剩余升序：bois 60 分 < edge-box-4 110 分 < edge-box-3 210 分。
-    assert [b["id"] for b in res["boxes"]] == ["edge-box-1", "bois", "edge-box-4", "edge-box-3"]
+    # 冷却最前；运行中按剩余升序：edge-box-2 60 分 < edge-box-4 110 分 < edge-box-3 210 分。
+    assert [b["id"] for b in res["boxes"]] == ["edge-box-1", "edge-box-2", "edge-box-4", "edge-box-3"]
     edge_box_4 = res["boxes"][2]
     assert edge_box_4["accounts"] == []
 
@@ -151,7 +151,7 @@ def test_status_missing_file(tmp_path):
 
 def test_status_stale_file_warns(tmp_path):
     p = tmp_path / "rhythm-state.json"
-    p.write_text(json.dumps({"bois": _running_entry(NOW, 120)}))
+    p.write_text(json.dumps({"edge-box-2": _running_entry(NOW, 120)}))
     old = time.time() - 3600
     os.utime(p, (old, old))
     res = F.status(state_path=str(p), fetch=_fake_fetch, now=NOW)

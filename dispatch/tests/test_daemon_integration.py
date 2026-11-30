@@ -289,7 +289,7 @@ def test_reconcile_orphaned_turn(monkeypatch):
     """测试当推流中断导致孤儿 running 状态时，自动从真实浏览器视口消息恢复并同步。"""
     fake_messages = [
         {"role": "user", "text": "你：check-controller👍", "buttons": []},
-        {"role": "assistant", "text": "连 252 的请求已经发出去了，卡在批准上", "buttons": ["始终允许", "拒绝"]},
+        {"role": "assistant", "text": "连 controller 的请求已经发出去了，卡在批准上", "buttons": ["始终允许", "拒绝"]},
     ]
     monkeypatch.setattr(muse_daemon, "get_messages", lambda mid, limit=10: fake_messages)
 
@@ -312,11 +312,11 @@ def test_reconcile_orphaned_turn(monkeypatch):
         # 验证轮次已标记完成，且生成了 output 事件与决策卡
         t = c.execute("SELECT * FROM turns WHERE id='tsk_orphan_test'").fetchone()
         assert t["status"] == "done"
-        assert "连 252 的请求已经发出去了" in (t["result_summary"] or "")
+        assert "连 controller 的请求已经发出去了" in (t["result_summary"] or "")
 
         ev = c.execute("SELECT * FROM events WHERE turn_id='tsk_orphan_test' AND kind='output'").fetchone()
         assert ev is not None
-        assert "连 252 的请求已经发出去了" in ev["text"]
+        assert "连 controller 的请求已经发出去了" in ev["text"]
 
         dec = c.execute("SELECT * FROM decisions WHERE turn_id='tsk_orphan_test'").fetchone()
         assert dec is not None
@@ -349,7 +349,7 @@ def test_prompt_matches_contract():
     assert _prompt_matches("你：测试消息", "测试消息") is True
 
     # 2. 短消息子串陷阱：绝不能让短消息（<= 19 字符）因子串包含错配到长指令
-    long_instruction = "你是 252-server 上的一个 agent，现在完成 onboarding，跑 agent-hello。"
+    long_instruction = "你是 controller-server 上的一个 agent，现在完成 onboarding，跑 agent-hello。"
     assert _prompt_matches(long_instruction, "好") is False
     assert _prompt_matches(long_instruction, "确认") is False
     assert _prompt_matches(long_instruction, "onboarding") is False

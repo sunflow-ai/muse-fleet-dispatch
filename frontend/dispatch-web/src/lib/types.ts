@@ -1,4 +1,4 @@
-// 与 252 dispatch 服务端的真实响应一致：machine / thread（会话）/ turn（轮次）/ message（事件）。
+// 与 controller dispatch 服务端的真实响应一致：machine / thread（会话）/ turn（轮次）/ message（事件）。
 export type Kind = "output" | "user" | "progress" | "status" | "system" | "error" | "decision" | "decision_answer" | "decision_expired"
   | "decision_closed" | "child" | "child_done" | "relay" | "relay_progress" | "file" | "blocks" | "meta" | (string & {});
 export type TurnStatus = "queued" | "running" | "done" | "failed" | "cancelled";

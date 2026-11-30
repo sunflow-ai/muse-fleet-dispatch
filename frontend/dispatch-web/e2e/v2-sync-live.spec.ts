@@ -38,7 +38,7 @@
 //       + summary.json. Screenshots on failure only, in the same directory.
 // NEVER logs message content or secrets.
 //
-// Location (252): ~/tools/workbench/frontend/dispatch-web/e2e/v2-sync-live.spec.ts
+// Location (controller): ~/tools/workbench/frontend/dispatch-web/e2e/v2-sync-live.spec.ts
 // Local mirror:   ~/workspace/dispatch-sidechat/v2-e2e/v2-sync-live.spec.ts
 // NEW file (Phase 4 prep, 2026-11-17). No production code modified.
 
@@ -846,28 +846,28 @@ for (const mid of cfg.machines) {
 //     04:00+, but the guard is baked in anyway)
 //   * refuse when the rhythm scheduler is mid-cycle or a pause is imminent
 //     for the target box (re-checked immediately before EACH injection)
-//   * daemon-kill: systemd auto-restart (Restart=always on 252,
+//   * daemon-kill: systemd auto-restart (Restart=always on controller,
 //     Restart=on-failure on boxes) is the timed self-recovery; the test
 //     additionally restarts explicitly if health does not return in 120s
 //   * tunnel-kill: auto-restart is SCHEDULED (20s) BEFORE the stop, so the
 //     tunnel comes back even if this process dies mid-scenario
 //   * workbench-restart: ./restart-workbench.sh waits for running turns
-//   * primary-block: SKIPs without passwordless sudo (252 has none) — see
+//   * primary-block: SKIPs without passwordless sudo (controller has none) — see
 //     the runbook for the manual alternative
 //
 // NOTE: there is no socat in the tunnel path — the fallback route is an SSH
 // tunnel (systemd unit instabox-daemon-tunnel*.service). "tunnel-kill" stops
-// that unit. The only socat on 252 (port 17891) belongs to the mihomo proxy
+// that unit. The only socat on controller (port 17891) belongs to the mihomo proxy
 // setup and is never touched.
 
 test.describe("failure injection", () => {
   test.beforeAll(async () => {
     test.skip(!INJECT, "V2_E2E_INJECT=1 required for injection scenarios");
     test.skip(cfg.inject.length === 0, "no --inject scenarios selected");
-    if (!cfg.injectBox) throw new Error("--inject requires --box <one box: 252|edge-box-3|bois|edge-box-1>");
+    if (!cfg.injectBox) throw new Error("--inject requires --box <one box: controller|edge-box-3|edge-box-2|edge-box-1>");
     if (cfg.injectBox.includes(",")) throw new Error("injection refuses more than one box at a time");
     if (!(cfg.injectBox in FIRST_MACHINE_OF_BOX)) throw new Error(`unknown box: ${cfg.injectBox}`);
-    // 注入目标为 hark（--box bois）时，daemon-kill/tunnel-kill/primary-block
+    // 注入目标为 hark（--box edge-box-2）时，daemon-kill/tunnel-kill/primary-block
     // 三项跳过：注入测的是失败处理，hark 的 SSE 状况会给失败判定加噪音
     // （首 token 计时、sent/dom 事件形态都与 muse.ai 机器不同）。
     // workbench-restart 固定走 agent-alpha，不受影响；但若与上述三项混选，
@@ -983,8 +983,8 @@ test.describe("failure injection", () => {
       const scen = "inject-tunnel-kill";
       const box = cfg.injectBox;
       try {
-        if (box === "252") {
-          log.step(box, scen, "tunnel-kill", "skip", { detail: "252 has no tunnel (local daemon); tunnel-kill needs a box" });
+        if (box === "controller") {
+          log.step(box, scen, "tunnel-kill", "skip", { detail: "controller has no tunnel (local daemon); tunnel-kill needs a box" });
           test.skip();
         }
         const tun = BOX_TUNNEL[box] as { unit: string; port: number };
@@ -1062,7 +1062,7 @@ test.describe("failure injection", () => {
     test("inject workbench-restart: restart mid-stream, panel re-syncs", async () => {
       test.setTimeout(900_000);
       const scen = "inject-workbench-restart";
-      const mid = FIRST_MACHINE_OF_BOX["252"] as string;
+      const mid = FIRST_MACHINE_OF_BOX["controller"] as string;
       try {
         guardNow(cfg.injectBox, scen);
         await openMachine(page, cfg.base, threads[mid] as string);
@@ -1137,17 +1137,17 @@ test.describe("failure injection", () => {
       const scen = "inject-primary-block";
       const box = cfg.injectBox;
       try {
-        if (box === "252") {
-          log.step(box, scen, "primary-block", "skip", { detail: "252 has no Tailscale primary route" });
+        if (box === "controller") {
+          log.step(box, scen, "primary-block", "skip", { detail: "controller has no Tailscale primary route" });
           test.skip();
         }
-        // Privileged network control is required. 252's operator has NO
+        // Privileged network control is required. controller's operator has NO
         // passwordless sudo (verified 2026-11-17), so this scenario SKIPs
         // here by design — see the Phase 4 runbook for the manual alternative
         // (a privileged shell, or a temporary machines.json route edit).
         const sudo = runCmd("sudo -n true", 10000);
         if (sudo.code !== 0) {
-          log.step(box, scen, "primary-block", "skip", { detail: "no passwordless sudo on 252 — cannot block the Tailscale route from this shell" });
+          log.step(box, scen, "primary-block", "skip", { detail: "no passwordless sudo on controller — cannot block the Tailscale route from this shell" });
           test.skip();
         }
         const mid = FIRST_MACHINE_OF_BOX[box] as string;

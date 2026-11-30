@@ -24,7 +24,7 @@ def main():
 
     # 准备一个临时的测试附件文件
     with tempfile.NamedTemporaryFile("w+", suffix=".txt", delete=False) as tmp:
-        tmp.write("2026-11-11 17:00:00 [INFO] Cluster worker node 252 heartbeat OK\n")
+        tmp.write("2026-11-11 17:00:00 [INFO] Cluster worker node controller heartbeat OK\n")
         tmp.write("2026-11-11 17:01:00 [WARN] Memory consumption at 72%\n")
         tmp_file_path = tmp.name
 

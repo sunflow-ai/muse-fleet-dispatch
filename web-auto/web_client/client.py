@@ -47,7 +47,7 @@ STOP_MAX_ATTEMPTS = 2
 HARK_RECONNECT_MAX_RELOADS = 3
 
 
-# App 真挂载判定（prewarm-mount v2）：2026-11-17 骨架屏实证——252 daemon 重启后
+# App 真挂载判定（prewarm-mount v2）：2026-11-17 骨架屏实证——controller daemon 重启后
 # agent-alpha/agent-beta 卡在骨架屏（bodyLen=7、消息 0 条），composer 壳已渲染，
 # 旧的"只验 composer 存在"预热误判成功，静默卡死直到 E2E first-token 120 秒超时。
 # 实测基线：骨架 7/0；健康页 agent-alpha 6259/40、agent-beta 5947/40、hark 5188/14；
@@ -187,7 +187,7 @@ class WebClient:
         self._last_send_delivery: Optional[str] = None
         self._last_delivery_id: Optional[str] = None
         # 账号标签（仅日志用）：cookie 文件名派生，如 agent-alpha.txt -> agent-alpha。
-        # agent-alpha 实际用 agent-alpha.txt（无 agent-alpha.txt 时的回退），标签即为 bois。
+        # agent-alpha 实际用 agent-alpha.txt（无 agent-alpha.txt 时的回退），标签即为 edge-box-2。
         self._account_label = os.path.splitext(
             os.path.basename(cookies_file or ""))[0] or "?"
         # 预热挂载验证一次性状态（v2）：_mount_checked 置位后生命周期内不再验证；

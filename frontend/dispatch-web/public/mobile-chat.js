@@ -2,7 +2,7 @@
  * 调度面板 · 移动端聊天增强层（mx）
  * ------------------------------------------------------------------
  * 只作用于前端 DOM，不改 React 源码、不调后端 API、不改任何数据。
- * 面板 React 源码不在 252 上，所以以独立文件挂在 index.html 后面；
+ * 面板 React 源码不在 controller 上，所以以独立文件挂在 index.html 后面；
  * 所有选择器都做了存在性判断，React 结构变了只会"不生效"，不会报错或挡住原功能。
  *
  * 关闭：URL 加 ?mx=0（记住），?mx=1 恢复；或 localStorage.setItem("dsp-mx","off")。
@@ -93,7 +93,7 @@
     if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(function () { return done(true); }, function () { return done(legacyCopy(text)); });
     }
-    // 面板走 http://198.51.100.252（非安全上下文），clipboard API 不可用，走 execCommand
+    // 面板走 http://198.51.100.controller（非安全上下文），clipboard API 不可用，走 execCommand
     return Promise.resolve(done(legacyCopy(text)));
   }
 

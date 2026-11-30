@@ -50,7 +50,7 @@ export function warmViewport(mid = "agent-alpha") {
       /* direct 异常平滑回退网关 */
     }
 
-    // 2. 网关预热回退（252 账号或直连未通）
+    // 2. 网关预热回退（controller 账号或直连未通）
     const headers: Record<string, string> = {};
     if (lastEtag) headers["If-None-Match"] = lastEtag;
     try {
@@ -108,7 +108,7 @@ export function LiveViewport({ isOpen, onClose, machineId }: LiveViewportProps) 
       let newEtag: string | null | undefined;
       let is304 = false;
 
-      // 1. 直连优先：盒子节点直接从美西拉取，砍掉 252 跨洋折返链路
+      // 1. 直连优先：盒子节点直接从美西拉取，砍掉 controller 跨洋折返链路
       try {
         const direct = await fetchDirectViewport(targetMid, lastEtag);
         if (direct) {

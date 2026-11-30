@@ -61,7 +61,7 @@ export function MachineDetail() {
           {m.registered ? <Button v="danger" onClick={() => void removeMachine(qc, m.id, nm, (c.running ?? 0) + (c.queued ?? 0)).then((ok) => { if (ok) nav("/"); })}><Trash2 />移除</Button> : null}
         </div>
         {m.registered && m.protocol !== 2 && !m.upgraded ? (
-          <div className="rounded-xl border border-warn/30 bg-warn-soft p-3 text-body">这台机器还在 v1 轮询协议：消息要等它下一轮轮询（20 秒到几分钟）。升级到 v2（长轮询）后秒级送达——需要在那台机器的 agent 自己的聊天里确认升级（按 252 docs/dispatch/SOP.md）。</div>
+          <div className="rounded-xl border border-warn/30 bg-warn-soft p-3 text-body">这台机器还在 v1 轮询协议：消息要等它下一轮轮询（20 秒到几分钟）。升级到 v2（长轮询）后秒级送达——需要在那台机器的 agent 自己的聊天里确认升级（按 controller docs/dispatch/SOP.md）。</div>
         ) : null}
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-xl border border-line bg-panel p-4 text-body shadow-xs">
           {kv.map(([k, v]) => <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd className="min-w-0 font-mono text-body-sm break-words">{v}</dd></div>)}

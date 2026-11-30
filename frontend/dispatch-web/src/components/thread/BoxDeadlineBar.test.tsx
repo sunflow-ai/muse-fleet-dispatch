@@ -54,7 +54,7 @@ describe("BoxDeadlineBar", () => {
     render(<BoxDeadlineBar machineId="agent-zeta" />);
     expect(screen.queryByTestId("box-deadline-bar")).toBeNull();
   });
-  it("252 本机账号（无盒子）不渲染", () => {
+  it("controller 本机账号（无盒子）不渲染", () => {
     mockReturn(fleet(599));
     render(<BoxDeadlineBar machineId="agent-alpha" />);
     expect(screen.queryByTestId("box-deadline-bar")).toBeNull();

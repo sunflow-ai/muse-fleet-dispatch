@@ -7,7 +7,7 @@ export const DEADLINE_WARN_SEC = 600;
 /** 舰队快照超过这么久未更新就不再信任倒计时（避免显示过期数字）。 */
 export const DEADLINE_STALE_MS = 120_000;
 
-/** 找到某台机器所在的盒子（按舰队接口 accounts 列表匹配；252 本机账号无盒子）。 */
+/** 找到某台机器所在的盒子（按舰队接口 accounts 列表匹配；controller 本机账号无盒子）。 */
 export function findBoxForMachine(
   boxes: InstaboxBox[] | undefined,
   machineId: string,
@@ -35,7 +35,7 @@ export function fmtCountdown(sec: number): string {
 
 /**
  * 倒计时条是否显示：盒子运行中、剩余秒数已知、快照新鲜、0 < 剩余 ≤ 600 秒。
- * 返回 null 时不渲染（包括 252 本机账号、冷却/暂停中、数据过期、刚到截止）。
+ * 返回 null 时不渲染（包括 controller 本机账号、冷却/暂停中、数据过期、刚到截止）。
  */
 export function deadlineBarState(
   box: InstaboxBox | null,

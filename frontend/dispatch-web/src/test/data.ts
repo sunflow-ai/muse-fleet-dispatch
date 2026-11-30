@@ -29,7 +29,7 @@ export const fx = {
         accounts: [{ id: "agent-gamma", ok: false, logged_in: null, busy: null }, { id: "agent-delta", ok: false, logged_in: null, busy: null }] },
       { id: "edge-box-3", state: "running", state_label: "运行中", run_started_at: "11-16 19:43", max_run_min: 240, deadline: "11-16 23:43", remaining_sec: 274, elapsed_sec: 14126, progress: 0.98, cooldown_until: null, cooldown_remaining_sec: null, last_decision: "wait",
         accounts: [{ id: "agent-zeta", ok: true, logged_in: true, busy: false }, { id: "agent-epsilon", ok: true, logged_in: true, busy: false }] },
-      { id: "bois", state: "running", state_label: "运行中", run_started_at: "11-16 22:37", max_run_min: 120, deadline: "11-17 00:37", remaining_sec: 3512, elapsed_sec: 3688, progress: 0.51, cooldown_until: null, cooldown_remaining_sec: null, last_decision: "wait",
+      { id: "edge-box-2", state: "running", state_label: "运行中", run_started_at: "11-16 22:37", max_run_min: 120, deadline: "11-17 00:37", remaining_sec: 3512, elapsed_sec: 3688, progress: 0.51, cooldown_until: null, cooldown_remaining_sec: null, last_decision: "wait",
         accounts: [{ id: "hark", ok: true, logged_in: true, busy: false }] },
       { id: "edge-box-4", state: "running", state_label: "运行中", run_started_at: "11-16 22:48", max_run_min: 120, deadline: "11-17 00:48", remaining_sec: 4204, elapsed_sec: 2996, progress: 0.42, cooldown_until: null, cooldown_remaining_sec: null, last_decision: "wait",
         accounts: [] },

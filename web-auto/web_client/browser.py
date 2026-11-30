@@ -186,10 +186,10 @@ class BrowserSession:
         # 2. 封堵 WebRTC 宿主机真实网卡 UDP 泄漏
         # 3. 规避 RenderDocument 跨文档瞬间 HeadlessChrome 品牌泄漏
         # 显式禁用 GPU：无头服务器无显卡，SwiftShader GPU 进程会在重绘频繁的
-        # 页面（如 hark.com）上空转吃满核；不要依赖驱动默认参数——实测 252 的
+        # 页面（如 hark.com）上空转吃满核；不要依赖驱动默认参数——实测 controller 的
         # patchright 1.63 默认带 --disable-gpu、盒子的 1.64.4 默认不带，行为
-        # 不一致，必须显式钉死（2026-11-16 hark 迁移实测：bois 上缺此参数时
-        # GPU 进程空闲仍跑 ~165%，252 上带参数约 65-86%）。
+        # 不一致，必须显式钉死（2026-11-16 hark 迁移实测：edge-box-2 上缺此参数时
+        # GPU 进程空闲仍跑 ~165%，controller 上带参数约 65-86%）。
         launch_args = [
             "--no-sandbox",
             "--disable-dev-shm-usage",

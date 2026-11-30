@@ -1,6 +1,6 @@
 """Tests for login-monitor.py fix-02 bearer headers.
 
-check_account() must send `Authorization: Bearer <token>` from the 252
+check_account() must send `Authorization: Bearer <token>` from the controller
 token file (~/.config/web-auto/token) when present, send no header when
 absent (graceful degradation while daemons are fail-open), and map HTTP
 401 to kind "unauthorized" (distinct from other HTTP errors).

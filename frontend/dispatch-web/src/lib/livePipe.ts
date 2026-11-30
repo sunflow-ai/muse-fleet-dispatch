@@ -143,7 +143,7 @@ const histErr = (error: string): LiveHistoryErr =>
 
 // ---------------------------------------------------------------------------
 // 盒子直连（2026-11-17）：bases 里有的账号（5 个盒子账号）直接调盒子 daemon 公开
-// 接口，不经 workbench 网关与 SSH 隧道；bases 里没有的账号（252 本机
+// 接口，不经 workbench 网关与 SSH 隧道；bases 里没有的账号（controller 本机
 // agent-alpha/agent-beta）与取不到配置时走原有后端路径。直连失败（公开端口未建、
 // 盒子冷却、网络/CORS 异常）时回退到后端网关——同一 daemon，行为一致，面板
 // 不因此断线。直连只在生产调用时启用：注入了 fetchFn（测试）一律走后端路径。

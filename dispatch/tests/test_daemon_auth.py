@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bearer-token headers for daemon calls (fix-02).
 
-live_gateway._daemon_headers(): env WEB_AUTO_TOKEN first, then the 252
+live_gateway._daemon_headers(): env WEB_AUTO_TOKEN first, then the controller
 token file ~/.config/web-auto/token; empty when neither exists.
 web_daemon._urlopen(): adds the header from env when missing, never
 overrides an existing Authorization header.

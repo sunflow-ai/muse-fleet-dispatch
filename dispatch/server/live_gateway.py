@@ -143,7 +143,7 @@ def get_daemon_url(path: str, mid: Optional[str] = None) -> str:
 
 
 def _daemon_headers() -> dict:
-    """Bearer 鉴权头：读 252 令牌文件（daemon 与 workbench 同机）。v2: 走
+    """Bearer 鉴权头：读 controller 令牌文件（daemon 与 workbench 同机）。v2: 走
     routing 的缓存实现 (C11, 5 分钟 TTL)。"""
     return routing.daemon_headers()
 

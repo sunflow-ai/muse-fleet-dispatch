@@ -1,5 +1,5 @@
 // 会话顶部倒计时条：所在盒子本轮剩余不足 10 分钟时显示，每秒跳一次。
-// 只读 useInstaboxFleet（与舰队区共享缓存，30 秒一刷）；252 本机账号无盒子，不渲染。
+// 只读 useInstaboxFleet（与舰队区共享缓存，30 秒一刷）；controller 本机账号无盒子，不渲染。
 import { useEffect, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { useInstaboxFleet } from "@/data/queries";

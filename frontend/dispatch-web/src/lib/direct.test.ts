@@ -5,7 +5,7 @@ import { fetchLiveHistory, sendLiveInput, getTurnState, resumeLiveInput } from "
 
 const CFG: DirectConfig = {
   token: "tok-test",
-  bases: { agent-gamma: "https://8920-box1.test.instabox.tech", hark: "https://8920-bois.test.instabox.tech" },
+  bases: { "agent-gamma": "https://8920-box1.test.instabox.tech", hark: "https://8920-edge-box-2.test.instabox.tech" },
   accounts: ["agent-gamma", "hark"],
 };
 

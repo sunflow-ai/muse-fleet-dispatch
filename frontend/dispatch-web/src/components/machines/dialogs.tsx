@@ -51,7 +51,7 @@ export function TokenDialog({ m, onClose }: { m: Machine | null; onClose: () => 
   const cp = async (t: string, what: string) => { const how = await copyText(t, what); if (how !== "manual") toast.success(what + "已复制"); };
   return (
     <Dialog open={!!m} onOpenChange={(o) => { if (!o) onClose(); }} wide title={(m?.registered ? "重置 " : "生成 ") + (m?.display_name ?? "") + " 的接入令牌"}
-      desc={tok ? "令牌只显示这一次，关掉就看不到了。放到那台机器的 ~/.config/dispatch/token（权限 600），不要贴进会话回复或日志。" : m?.registered ? "重置后旧令牌立即失效，这台机器要换上新令牌才能继续接入。" : "生成后把令牌放到那台机器上，它就会接入调度；252 从不主动连机器。"}>
+      desc={tok ? "令牌只显示这一次，关掉就看不到了。放到那台机器的 ~/.config/dispatch/token（权限 600），不要贴进会话回复或日志。" : m?.registered ? "重置后旧令牌立即失效，这台机器要换上新令牌才能继续接入。" : "生成后把令牌放到那台机器上，它就会接入调度；controller 从不主动连机器。"}>
       {tok ? (
         <div className="space-y-3">
           <div className="flex items-center gap-2 rounded-lg border border-line bg-code p-2.5 font-mono text-body-sm break-all"><span className="flex-1">{tok}</span><Button s="sm" onClick={() => void cp(tok, "令牌")}><Copy />复制</Button></div>

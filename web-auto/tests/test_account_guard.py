@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""按需拉起防护回归测试：WEB_AUTO_SKIP_WARMUP 名单内的账号，252 daemon 任何
+"""按需拉起防护回归测试：WEB_AUTO_SKIP_WARMUP 名单内的账号，controller daemon 任何
 路径都不得初始化浏览器（2026-11-17 09:43 实证：/api/status 点名 hark 就在
-252 上拉起了 hark 浏览器，GPU 89% 空转）。用户原则「原创拉了就不能重复拉」。
+controller 上拉起了 hark 浏览器，GPU 89% 空转）。用户原则「原创拉了就不能重复拉」。
 
 防护分三层（见 daemon.py）：
   1. get_client 是唯一 choke point：创建前查名单，跳过账号抛
@@ -166,7 +166,7 @@ def _assert_migrated(res):
 
 
 def test_status_endpoint_rejects_migrated(monkeypatch):
-    """09:43 实证路径：/api/status?machine_id=hark 曾在 252 上拉起 hark 浏览器。"""
+    """09:43 实证路径：/api/status?machine_id=hark 曾在 controller 上拉起 hark 浏览器。"""
     _skip(monkeypatch, SKIP5)
     fake_cls, _ = _fake_mesee_cls()
     with patch("daemon.MeseeClient", fake_cls):

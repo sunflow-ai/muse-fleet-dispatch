@@ -99,7 +99,9 @@ class DispatchHTTPHandler(http.server.BaseHTTPRequestHandler):
         if p == "/api/dispatch/direct-config":
             self._handle_direct_config()
             return
-        if p.startswith("/dispatch/assets/") and self._serve_static(p[len("/dispatch/"):]):
+        if p.startswith("/static/dispatch/") and self._serve_static(p[len("/static/dispatch/"):]):
+            return
+        if (p.startswith("/dispatch/app/") or p.startswith("/dispatch/assets/")) and self._serve_static(p[len("/dispatch/"):]):
             return
         if dispatch_routes.route(self, "GET"):
             return
@@ -137,7 +139,7 @@ def main() -> None:
         format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
     )
     os.makedirs(D.DATA_DIR, exist_ok=True)
-    D.init()
+    D._init_db()
 
     def _sig_handler(signum, frame):
         try:

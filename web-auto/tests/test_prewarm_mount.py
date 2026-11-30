@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Prewarm app-mount verification v2 (prewarm-mount rework).
 
-2026-11-17 incident: after a 252 daemon restart, agent-alpha/agent-beta browsers
+2026-11-17 incident: after a controller daemon restart, agent-alpha/agent-beta browsers
 were stuck on a skeleton screen (bodyLen=7, 0 messages) while the composer
 shell had already rendered, so the old "composer exists" warmup check passed
 and the dead pages stayed silent until E2E first-token timed out at 120s.

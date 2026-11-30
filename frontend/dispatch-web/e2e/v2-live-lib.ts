@@ -1,6 +1,6 @@
 // v2-live-lib.ts — helpers for the v2 dispatch-panel E2E simulation (Phase 4).
 //
-// Runs ON 252 (same host as the workbench + daemon). Two halves:
+// Runs ON controller (same host as the workbench + daemon). Two halves:
 //   (a) read-only panel helpers (auth, history, SSE tap, timings) — safe any time;
 //   (b) failure-injection helpers (kill daemon / stop tunnel / restart workbench)
 //       — guarded: refuse 01:00-03:59 CST, refuse during rhythm-scheduler cycles,
@@ -9,7 +9,7 @@
 // NEVER logs secrets (gate token / daemon token) or message content — only
 // lengths, counts, ids (trace_id / client_msg_id / dom_msg_id) and timings.
 //
-// Location (252): ~/tools/workbench/frontend/dispatch-web/e2e/v2-live-lib.ts
+// Location (controller): ~/tools/workbench/frontend/dispatch-web/e2e/v2-live-lib.ts
 // Local mirror:   ~/workspace/dispatch-sidechat/v2-e2e/v2-live-lib.ts
 // This file is NEW (Phase 4 prep, 2026-11-17). It does not modify production code.
 
@@ -34,40 +34,40 @@ export const MACHINES_ALL = [
 ] as const;
 export type MachineId = (typeof MACHINES_ALL)[number];
 
-/** Which box serves each machine. "252" = the local daemon (:8920). */
+/** Which box serves each machine. "controller" = the local daemon (:8920). */
 export const BOX_OF_MACHINE: Record<string, string> = {
-  agent-alpha: "252",
-  agent-beta: "252",
+  agent-alpha: "controller",
+  agent-beta: "controller",
   agent-zeta: "edge-box-3",
   agent-epsilon: "edge-box-3",
-  hark: "bois",
+  hark: "edge-box-2",
   agent-gamma: "edge-box-1",
   agent-delta: "edge-box-1",
 };
 
 /** All daemons run A1 (v2 turn store + receipts) since the 2026-11-17 deploy
- *  (edge-box-3/bois landed A1 then). The send receipt assertion is strict for all
+ *  (edge-box-3/edge-box-2 landed A1 then). The send receipt assertion is strict for all
  *  machines; the old A1_BOXES scoping was deleted with that landing. */
 
 /** First machine on each box (used by injection scenarios). */
 export const FIRST_MACHINE_OF_BOX: Record<string, string> = {
-  "252": "agent-alpha",
+  "controller": "agent-alpha",
   edge-box-3: "agent-zeta",
-  bois: "hark",
+  edge-box-2: "hark",
   "edge-box-1": "agent-gamma",
 };
 
 /** SSH-tunnel systemd unit + local port per box (the FALLBACK route). */
 export const BOX_TUNNEL: Record<string, { unit: string; port: number }> = {
   "edge-box-1": { unit: "instabox-daemon-tunnel.service", port: 8921 },
-  bois: { unit: "instabox-daemon-tunnel-hark.service", port: 8922 },
+  edge-box-2: { unit: "instabox-daemon-tunnel-hark.service", port: 8922 },
   edge-box-3: { unit: "instabox-daemon-tunnel-edge-box-3.service", port: 8923 },
 };
 
 /** Tailscale IP per box (the PRIMARY route). */
 export const BOX_TAILNET: Record<string, string> = {
   "edge-box-1": "198.51.100.11",
-  bois: "198.51.100.12",
+  edge-box-2: "198.51.100.12",
   edge-box-3: "198.51.100.13",
 };
 
@@ -906,7 +906,7 @@ export function runCmd(cmd: string, timeoutMs = 30000): { code: number; stdout: 
  */
 export function checkSchedulerClear(targetBox: string): { ok: boolean; reason: string } {
   if (inForbiddenWindow()) return { ok: false, reason: `forbidden window 01:00-03:59 CST (now ${cstHourNow()}:xx)` };
-  if (targetBox === "252") return { ok: true, reason: "252 target: rhythm scheduler only pauses boxes" };
+  if (targetBox === "controller") return { ok: true, reason: "controller target: rhythm scheduler only pauses boxes" };
 
   // 1. flock probe (up to 90s — a normal 2-min cron run holds it briefly).
   let flockFree = false;
@@ -990,7 +990,7 @@ export function sshBoxUser(box: string): string | null {
 }
 
 export function killDaemon(box: string): { code: number; stdout: string; stderr: string } {
-  if (box === "252") {
+  if (box === "controller") {
     return runCmd("systemctl --user kill --signal=SIGKILL web-auto.service", 30000);
   }
   const user = sshBoxUser(box);
@@ -1002,7 +1002,7 @@ export function killDaemon(box: string): { code: number; stdout: string; stderr:
 }
 
 export function restartDaemon(box: string): { code: number; stdout: string; stderr: string } {
-  if (box === "252") {
+  if (box === "controller") {
     return runCmd("systemctl --user restart web-auto.service", 60000);
   }
   const user = sshBoxUser(box);
@@ -1015,7 +1015,7 @@ export function restartDaemon(box: string): { code: number; stdout: string; stde
 
 /** Daemon base URL for health probes. Boxes: prefer the tunnel port (survives daemon kill). */
 export function daemonHealthUrl(box: string, via: "tunnel" | "tailscale" = "tunnel"): string {
-  if (box === "252") return "http://127.0.0.1:8920/api/health";
+  if (box === "controller") return "http://127.0.0.1:8920/api/health";
   if (via === "tailscale") return `http://${BOX_TAILNET[box]}:8920/api/health`;
   return `http://127.0.0.1:${BOX_TUNNEL[box]?.port}/api/health`;
 }

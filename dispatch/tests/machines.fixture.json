@@ -21,7 +21,7 @@
       "account": "agent-hark@example.com",
       "is_local_daemon": true,
       "passthrough": true,
-      "instabox_box": "bois",
+      "instabox_box": "edge-box-2",
       "instabox_machine_id": "m_example_box_2",
       "daemon_routes": {
         "primary": "http://198.51.100.12:8920",

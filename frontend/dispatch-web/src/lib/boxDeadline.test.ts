@@ -35,7 +35,7 @@ describe("findBoxForMachine", () => {
     expect(findBoxForMachine([box()], "agent-zeta")?.id).toBe("edge-box-3");
     expect(findBoxForMachine([box()], "agent-epsilon")?.id).toBe("edge-box-3");
   });
-  it("252 本机账号与未知账号返回 null", () => {
+  it("controller 本机账号与未知账号返回 null", () => {
     expect(findBoxForMachine([box()], "agent-alpha")).toBeNull();
     expect(findBoxForMachine([box()], "nope")).toBeNull();
     expect(findBoxForMachine([], "agent-zeta")).toBeNull();

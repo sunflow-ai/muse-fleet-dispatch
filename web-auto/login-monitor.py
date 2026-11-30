@@ -12,11 +12,11 @@
     前者是进程/隧道问题，后者是登录态问题，处置不同。
   - 状态文件只记「连续异常次数」，不记敏感信息；路径可配。
   - fix-02：daemon 强制 bearer 鉴权后，本脚本随请求发 Authorization 头
-    （令牌读 252 令牌文件 ~/.config/web-auto/token；文件不存在时不发头，
+    （令牌读 controller 令牌文件 ~/.config/web-auto/token；文件不存在时不发头，
     daemon 未强制时仍可工作）。401 单列 kind=unauthorized，与其他 HTTP
     错误区分，便于定位令牌漏配。
 
-用法（252 上）：
+用法（controller 上）：
   python3 login-monitor.py --once            # 跑一轮，打印 JSON 结果
   python3 login-monitor.py --once --alert    # 有告警时以 exit 1 退出（供 cron 判定）
   python3 login-monitor.py --once --state-dir /tmp/web-auto-monitor
@@ -45,7 +45,7 @@ STATE_FILE = "login-monitor-state.json"
 
 
 def daemon_headers():
-    """fix-02 bearer 头：读 252 令牌文件；不存在/读失败时返回空字典。
+    """fix-02 bearer 头：读 controller 令牌文件；不存在/读失败时返回空字典。
     路径每次调用时展开（与 bridge 内嵌脚本同款），便于测试时改 HOME。"""
     try:
         with open(os.path.expanduser("~/.config/web-auto/token"),

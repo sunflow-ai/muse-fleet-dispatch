@@ -312,7 +312,7 @@ def _mcp_call(h, name, args):
         return _mcp_text("未鉴权：请带 X-Dispatch-Key（<机器名>:<令牌>）或 X-WB-Key", True)
     if name == "dispatch_register_machine":
         if role != "admin":
-            return _mcp_text("只有 252 本机（X-WB-Key）能注册机器", True)
+            return _mcp_text("只有 controller 本机（X-WB-Key）能注册机器", True)
         try:
             return _mcp_text(T.register_machine(args.get("hostname"),
                                                args.get("display_name"), "mcp:admin"))

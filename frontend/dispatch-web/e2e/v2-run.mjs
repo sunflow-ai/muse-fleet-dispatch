@@ -4,12 +4,12 @@
 // spawns Playwright (desktop project, 1 worker — machines run sequentially,
 // one live send at a time).
 //
-// Usage (run on 252, from ~/tools/workbench/frontend/dispatch-web):
+// Usage (run on controller, from ~/tools/workbench/frontend/dispatch-web):
 //   node e2e/v2-run.mjs --machines agent-alpha --read-only --scenarios history
 //   node e2e/v2-run.mjs                                   # all machines, all scenarios
 //   node e2e/v2-run.mjs --machines agent-alpha,agent-beta --scenarios history,send
 //   node e2e/v2-run.mjs --inject daemon-kill --box edge-box-3    # injection (Phase 4 only)
-//   node e2e/v2-run.mjs --inject tunnel-kill,daemon-kill --box bois
+//   node e2e/v2-run.mjs --inject tunnel-kill,daemon-kill --box edge-box-2
 //   node e2e/v2-run.mjs --list                            # print scenarios, exit
 //
 // Flags:
@@ -17,7 +17,7 @@
 //   --scenarios a,b    history,send,interrupt,click,esc (default: all)
 //   --read-only        only the history scenario (no sends/clicks/interrupts)
 //   --inject a,b       daemon-kill,tunnel-kill,workbench-restart,primary-block
-//   --box <box>        exactly one box for injection: 252|edge-box-3|bois|edge-box-1
+//   --box <box>        exactly one box for injection: controller|edge-box-3|edge-box-2|edge-box-1
 //   --base <url>       panel base (default http://127.0.0.1:8080)
 //   --log-dir <dir>    run log dir (default results/v2-e2e/<runId>/)
 //   --send-timeout-ms  wait for done (default 240000)
@@ -36,10 +36,10 @@ const ROOT = join(HERE, ".."); // dispatch-web root
 const MACHINES = ["agent-alpha", "agent-beta", "agent-zeta", "agent-epsilon", "hark", "agent-gamma", "agent-delta"];
 const SCENARIOS = ["history", "send", "interrupt", "click", "esc", "mount"];
 const INJECTS = ["daemon-kill", "tunnel-kill", "workbench-restart", "primary-block"];
-const BOXES = ["252", "edge-box-3", "bois", "edge-box-1"];
+const BOXES = ["controller", "edge-box-3", "edge-box-2", "edge-box-1"];
 
 function usage(exitCode) {
-  console.log(`v2 E2E runner — drives the REAL dispatch panel on 252.
+  console.log(`v2 E2E runner — drives the REAL dispatch panel on controller.
 Usage: node e2e/v2-run.mjs [flags]
   --machines a,b     default: ${MACHINES.join(",")}
   --scenarios a,b    default: ${SCENARIOS.join(",")}

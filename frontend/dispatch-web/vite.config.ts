@@ -4,8 +4,8 @@ import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
 
-// 产物：dist/index.html + dist/app/**（带 hash）。部署到 252 static/dispatch/：index.html 由 dispatch.page() 下发（/dispatch/ 与 /workbench/dispatch/），
-// 资源走 server.py 的 /static/ → 页面里统一写成 ../static/dispatch/app/…（相对页面，内网 / 公网两种前缀都对）。252 不装 node、不构建。
+// 产物：dist/index.html + dist/app/**（带 hash）。部署到 controller static/dispatch/：index.html 由 dispatch.page() 下发（/dispatch/ 与 /workbench/dispatch/），
+// 资源走 server.py 的 /static/ → 页面里统一写成 ../static/dispatch/app/…（相对页面，内网 / 公网两种前缀都对）。controller 不装 node、不构建。
 // pdf.js worker 原名 .mjs：server.py 的 MIME 表只认 .js（未知扩展 octet-stream + nosniff 会让浏览器拒绝执行）→ 统一输出为 .js。
 const APP = "../static/dispatch/app/";
 function htmlBase(): Plugin {
