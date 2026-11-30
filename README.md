@@ -1,41 +1,55 @@
-# Muse Fleet Dispatch
+<h1 align="center">Muse Fleet Dispatch</h1>
 
-> **面向多 Agent 舰队的 Web 派发台与拟人化浏览器自动化底座（开箱即用 · 支持 Fork 独立部署）。**
+<p align="center">
+  <b>一个 Web 页面，同时指挥多个 Muse / Hark 账号——发消息、看实时屏幕、点确认按钮。</b>
+</p>
 
-**Muse Fleet Dispatch** 将「前端 Web 派发控制面」与「底层 7×24 无头浏览器自动化引擎」解耦为一套可直接部署的开源方案：
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="License: MIT"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square&logo=python" alt="Python 3.11+"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-green?style=flat-square&logo=node.js" alt="Node.js 20+"></a>
+</p>
+
+<!-- TODO: 控制台截图 docs/images/dispatch-console.png，待实拍后补 -->
+
+<p align="center">
+  十分钟上手 → <a href="#快速开始手动部署">快速开始</a>；不想自己配 → <a href="#部署前你需要准备什么只需准备-cookie">只需准备 Cookie，交给 AI Agent 部署</a>
+</p>
+
+**Muse Fleet Dispatch** 把「前端 Web 派发控制面」与「底层 7×24 无头浏览器自动化引擎」解耦成一套可直接部署的开源方案：
 
 1. **`web-auto/`** — 浏览器自动化 SDK、CLI 与 7×24 FastAPI Daemon（默认端口 `8920`）：基于 **Patchright**（消除 CDP 自动化指纹泄漏）+ **生物力学拟人电机**（菲茨定律 + 三次贝塞尔曲线鼠标轨迹、非中心二维高斯落点、QWERTY 邻键错字纠错）+ **网络与风控熔断**（`browser.py` 启动参数 `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` 封堵 WebRTC 非代理 UDP 泄漏、`stealth.js` 权限伪装及 HTTP 429 / challenge 熔断锁）。
 2. **`dispatch/` + `frontend/dispatch-web/`** — 多 Agent **Web 派发台**（默认端口 `8080/dispatch/`）、SQLite WAL 任务总线、SSE 实时流式输出网关、主备路由故障切换以及 **MCP（`/mcp/dispatch`）** 接口。
+
+## 目录
+
+- [系统架构](#系统架构)
+- [部署前你需要准备什么（只需准备 Cookie）](#部署前你需要准备什么只需准备-cookie)
+- [快速开始（手动部署）](#快速开始手动部署)
+- [搭建多 Agent 舰队](#搭建多-agent-舰队)
+- [目录结构](#目录结构)
+- [运行测试](#运行测试)
+- [常见问题与排障](#常见问题与排障)
+- [安全须知](#安全须知)
+- [License](#license)
 
 ---
 
 ## 系统架构
 
-```text
-+-------------------------------------------------------------------+
-|               Web 派发控制台 (React + Vite + TS)                  |
-|                http://127.0.0.1:8080/dispatch/                    |
-+---------------------------------+---------------------------------+
-                                  | REST + SSE + MJPEG
-                                  v
-+-------------------------------------------------------------------+
-|                 Dispatch 调度网关 (dispatch/app.py)               |
-|  - SQLite WAL 任务队列与会话 Turn 存储                            |
-|  - 主备路由自动切换 (config/machines.json: primary / fallback)    |
-|  - Live 实时网关 (SSE 对话流、WebP ETag 截图、MJPEG 实时视口)     |
-|  - MCP 网关 (/mcp/dispatch) 供外部 Agent 认领与回传任务           |
-+----------------+---------------------------------+----------------+
-                 | HTTP + Bearer Token             | HTTP + Bearer Token
-                 v                                 v
-+---------------------------------+ +---------------------------------+
-|   web-auto Daemon (本地节点)    | |   web-auto Daemon (远程边缘节点)|
-|   http://127.0.0.1:8920         | |   http://<EDGE_NODE_IP>:8920    |
-|   - Patchright + 拟人电机       | |   - Tailscale / SSH 隧道直连    |
-|   - 独立隔离浏览器 Profile      | |   - 独立隔离浏览器 Profile      |
-+----------------+----------------+ +----------------+----------------+
-                 |                                   |
-                 v                                   v
-          [ 目标 Agent A ]                    [ 目标 Agent B ]
+```mermaid
+flowchart TD
+    Console["Web 派发控制台<br/>React + Vite + TS<br/>http://127.0.0.1:8080/dispatch/"]
+    Gateway["Dispatch 调度网关<br/>SQLite WAL 任务队列 · 主备路由<br/>SSE 对话流 · WebP / MJPEG 视口 · MCP"]
+    DaemonLocal["web-auto Daemon（本地）<br/>Patchright + 拟人电机<br/>http://127.0.0.1:8920"]
+    DaemonEdge["web-auto Daemon（边缘节点）<br/>Tailscale / SSH 隧道直连<br/>http://EDGE_NODE_IP:8920"]
+    AgentA["目标 Agent A"]
+    AgentB["目标 Agent B"]
+    Console -->|"REST + SSE + MJPEG"| Gateway
+    Gateway -->|"HTTP + Bearer Token"| DaemonLocal
+    Gateway -->|"HTTP + Bearer Token"| DaemonEdge
+    DaemonLocal --> AgentA
+    DaemonEdge --> AgentB
 ```
 
 ---
@@ -91,6 +105,9 @@ DISPATCH_BIND="127.0.0.1"
 DISPATCH_PORT="8080"
 ```
 
+> [!NOTE]
+> 仓库默认端口是 `8080`（`DISPATCH_PORT` 可改）。如果你在别的部署里看到 `8899`，那是部署时覆盖的值，不是仓库默认。
+
 ### 3. 安装依赖与构建前端
 
 ```bash
@@ -113,25 +130,30 @@ cd ../..
 每个 Agent 账号需要独立的认证态，支持以下**任意一种**方式：
 
 #### 方式 A：导出 Netscape 格式 Cookie 文件（推荐，适合无桌面服务器）
+
 1. 在本地电脑浏览器登录目标站点（`MESEE_URL`）。
 2. 使用浏览器插件（如 **Get cookies.txt LOCALLY**）导出 **Netscape 格式** 的 Cookie 文本。
 3. 将文件上传保存为 `web-auto/cookies/agent-alpha.txt`（文件名需与 `config/machines.json` 中的 `cookie_file` 一致）。
    - 多账号只需分别保存为 `cookies/agent-alpha.txt`、`cookies/agent-beta.txt` 等，互不串号。
 
 #### 方式 B：有头模式手动登录（适合带图形桌面 / X11 / VNC 环境）
+
 ```bash
 cd web-auto
 set -a && source ../.env && set +a
 python3 web_auto.py --login
 ```
+
 执行后会弹出真实浏览器窗口，手动完成一次登录即可将持久化状态写入 `web-auto/profile/`。
 
 #### 验证登录态是否生效
+
 ```bash
 cd web-auto
 set -a && source ../.env && set +a
 python3 web_auto.py --cookies cookies/agent-alpha.txt --check --json
 ```
+
 返回 `"logged_in": true` 即表示认证成功。
 
 ### 5. 启动服务并访问 Web 派发台
@@ -151,11 +173,11 @@ set -a && source .env && set +a
 python3 -m dispatch.app
 ```
 
-浏览器打开 **`http://127.0.0.1:8080/dispatch/`**，即可在 Web 界面向舰队中的各个 Agent 派发任务、查看实时打字机流式回复、查看实时视口画面及点击交互确认按钮。
+浏览器打开 **`http://127.0.0.1:8080/dispatch/`**，即可在 Web 界面向舰队中的各个 Agent 派发任务、查看实时流式回复、查看实时视口画面及点击交互确认按钮。
 
 ---
 
-## 搭建多 Agent 舰队（多机器 / 多账号扩展）
+## 搭建多 Agent 舰队
 
 1. **每台边缘节点**：部署本仓库中的 `web-auto/`，配置相同的 `WEB_AUTO_TOKEN` 和各自账号的 `cookies/<agent>.txt`，在边缘节点启动 `daemon.py`（监听 `:8920`）。
 2. **网络打通**：推荐使用 Tailscale / WireGuard 组网，或通过 SSH 端口转发将边缘节点的 `8920` 映射到本地端口（如 `ssh -L 8921:127.0.0.1:8920 edge-node`）。
@@ -234,6 +256,29 @@ PYTHONPATH=.:web-auto pytest -q web-auto/tests dispatch/tests
 # 前端测试
 cd frontend/dispatch-web && npm test
 ```
+
+## 常见问题与排障
+
+**首次启动要等多久？**
+冷启动有界 60 秒（`WEB_AUTO_COLD_START_SEC` 可调），期间每 5 秒推送一次 `starting` 进度。超过 60 秒未就绪报 `cold_start_timeout`；浏览器起不来报 `cold_start_failed`。
+
+**发了新消息，上一条还在生成怎么办？**
+默认打断：新消息立即打断前序流，旧轮次平滑结算为 `done`。排队只发生在显式 `interrupt=False` 时，此时最多等 60 秒（`WEB_AUTO_LOCK_WAIT_SEC` 可调），超时报 `queue_timeout`。
+
+**刷新页面会打断生成吗？**
+不会。客户端断开后，后台泵任务继续生成；刷新后从 DOM 历史续读。
+
+**登录态失效了怎么办？**
+先跑 `--check` 验证 `logged_in`；失效就重新导出 Netscape 格式 Cookie，或用 `--login` 有头登录一次。查登录态用 `/api/status`，不要调 `/api/accounts`——它会崩掉 daemon，而且 `logged_in` 恒为 `false`。
+
+**历史拉不到，返回 502？**
+双路由都失败时返回 `502` + `poll_down: true`，不做陈旧缓存兜底。检查 daemon 是否在线、路由是否已切到 `fallback`。
+
+**端口被占用？**
+网关默认 `8080`（`DISPATCH_PORT`），daemon 默认 `8920`。改环境变量或启动参数即可。
+
+**看到 `423 locked_423`？**
+安全挑战锁定。等锁定解除后再试，不要反复重试。
 
 ## 安全须知
 
