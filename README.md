@@ -10,7 +10,7 @@
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-20%2B-green?style=flat-square&logo=node.js" alt="Node.js 20+"></a>
 </p>
 
-<!-- TODO: 控制台截图 docs/images/dispatch-console.png，待实拍后补 -->
+![派发台总览](docs/images/dispatch-console.png)
 
 <p align="center">
   十分钟上手 → <a href="#快速开始手动部署">快速开始</a>；不想自己配 → <a href="#部署前你需要准备什么只需准备-cookie">只需准备 Cookie，交给 AI Agent 部署</a>
