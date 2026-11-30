@@ -40,22 +40,22 @@
 
 ---
 
-## 部署前你需要准备什么（3 步完成）
+## 部署前你需要准备什么（只需准备 Cookie）
 
-在让 AI Agent 帮你部署之前，**人类只需要准备以下两样东西**，然后把下面的 Prompt 发给 AI 即可：
+使用本方案**不需要你手动改代码或折腾配置**（AI Agent 会自动帮你初始化 `.env`、`config/machines.json` 等全部配置）。**人类只需要准备 Cookie 文件**：
 
-1. **目标站点地址（`MESEE_URL`）**
-   - 你要接入的 Muse / Mesee 网页工作台地址（例如 `https://your-muse-site.com`），部署时会写入 `.env` 中的 `MESEE_URL="..."`（若同时接入 Hank 站点，可额外填写 `HANK_URL`）。
-2. **各账号的 Cookie 文件（`Netscape` 格式 `.txt`）**
-   - **推荐方式（浏览器导出）**：在电脑浏览器登录目标站点（`MESEE_URL`）后，使用浏览器扩展（如 **Get cookies.txt LOCALLY**）导出 **Netscape 格式** 的 Cookie 文本，按账号分别保存为 `agent-alpha.txt`、`agent-beta.txt`……（有几个 Muse 账号就导出几份，部署时放到 `web-auto/cookies/` 目录下）。
-   - **备选方式（有桌面环境）**：如果你在带图形界面的电脑上部署，也可以先不导出 Cookie，部署完成后运行 `python3 web-auto/web_auto.py --login`，在弹出的浏览器里手动登录一次即可。
+1. **导出 Muse 账号 Cookie（`Netscape` 格式 `.txt`）**
+   - 在电脑浏览器登录你的 Muse 网页端后，使用浏览器扩展（如 **Get cookies.txt LOCALLY**）导出 **Netscape 格式** 的 Cookie 文本。
+   - 有几个 Muse 账号就导出几份，分别命名为 `agent-alpha.txt`、`agent-beta.txt`……（有桌面环境也可跳过导出，部署后用 `python3 web-auto/web_auto.py --login` 手动登录一次）。
+2. **可选：同时控制 Hark**
+   - 本项目**原生支持同时接入并控制 Hark（`https://hark.com`）**。只需用同样的方法导出并复制一份 Hark 的 Cookie 文件（`hark.txt`），即可在同一个 Web 派发台里与多个 Muse 账号一起并发聊天、派发任务。
 3. **把下面这段 Prompt 发给 AI Agent**
-   - 复制下方提示词发给任意 AI Agent（Claude Code / Cursor / Codex / Antigravity 等），顺手把你的 `MESEE_URL` 和 Cookie 文件路径告诉它：
+   - 复制下方提示词发给任意 AI Agent（Claude Code / Cursor / Codex / Antigravity 等），它会自动完成克隆、依赖安装、配置生成与服务启动，并在最后提示你把 Cookie 放进 `web-auto/cookies/`：
 
 ```markdown
 请先阅读 https://github.com/sunflow-ai/muse-fleet-dispatch/blob/main/README.md ：
-1. 帮我理解这个项目是怎么实现「多个 Muse 账号在一个 Web 页面同时聊天与派发任务」的；
-2. 按文档步骤帮我克隆并部署起来，我的目标站点地址（MESEE_URL）和 Cookie 文件已准备好，请告诉我接下来把它们放哪里并完成启动。
+1. 帮我理解这个项目是怎么实现「多个 Muse（及 Hark）账号在一个 Web 页面同时聊天与派发任务」的；
+2. 按文档步骤帮我克隆并自动完成全部配置、构建与部署，我只需要提供 Cookie 文件，请告诉我把 Cookie 放哪里并完成启动。
 ```
 
 ---

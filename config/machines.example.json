@@ -27,6 +27,16 @@
         "primary": "http://198.51.100.11:8920",
         "fallback": "http://127.0.0.1:8921"
       }
+    },
+    {
+      "id": "hark",
+      "display_name": "Hark",
+      "platform": "hark",
+      "url": "https://hark.com",
+      "cookie_file": "cookies/hark.txt",
+      "account": "",
+      "is_local_daemon": true,
+      "passthrough": true
     }
   ]
 }
