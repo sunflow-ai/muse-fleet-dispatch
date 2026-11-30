@@ -40,37 +40,15 @@
 
 ---
 
-## 给 AI Agent 的一键部署指南（可直接复制）
+## 给 AI Agent 的一句话部署提示词（直接复制发送）
 
-如果你正在使用 AI Coding Agent（如 Claude Code、Cursor、Codex、Antigravity 等）协助部署，直接复制以下 Markdown 指令发给 Agent 即可：
+把下面这段话直接发给任意 AI Agent（Claude Code / Cursor / Codex / Antigravity 等），它会自动读取本仓库文档并引导你完成部署：
 
-````markdown
-请帮我部署并启动 Muse Fleet Dispatch（仓库地址：`https://github.com/sunflow-ai/muse-fleet-dispatch.git`，包含 `web-auto` + `dispatch` Web 派发台），严格按以下步骤执行：
-
-1. 检查前置环境：确认 `git`、`python3`（>= 3.11）、`node`（>= 20）、`npm` 可用。
-2. 克隆仓库并初始化配置文件（若已在仓库目录内则跳过 `git clone`，不要覆盖已有配置）：
-   - `git clone https://github.com/sunflow-ai/muse-fleet-dispatch.git && cd muse-fleet-dispatch`
-   - `cp -n .env.example .env`
-   - `cp -n config/machines.example.json config/machines.json`
-   - `cp -n config/web-auto.example.yaml web-auto/config.yaml`
-   - 在 `.env` 中生成并填入随机的 `WEB_AUTO_TOKEN` 与 `DISPATCH_ADMIN_KEY`，并确认用户提供的目标站点地址 `MESEE_URL`。
-3. 创建 Python 虚拟环境并安装依赖：
-   - `python3 -m venv .venv && source .venv/bin/activate`
-   - `pip install -r web-auto/requirements.txt`
-   - `pip install patchright uvicorn fastapi pydantic pyyaml pytest`
-   - `patchright install chromium`
-4. 构建前端产物：
-   - `cd frontend/dispatch-web && npm install && npm run build && cd ../..`
-5. 检查 Cookie 是否就绪（`web-auto/cookies/` 下对应 `config/machines.json` 中的 `cookie_file`）：
-   - 若尚未准备 Cookie，提示我先导出 Netscape 格式 Cookie 到 `web-auto/cookies/agent-alpha.txt`，或执行 `python3 web-auto/web_auto.py --login` 手动登录一次。
-   - 若 Cookie 已存在，运行 `cd web-auto && set -a && source ../.env && set +a && python3 web_auto.py --cookies cookies/agent-alpha.txt --check --json` 验证登录态。
-6. 运行测试确认基线正常：
-   - `PYTHONPATH=.:web-auto pytest -q web-auto/tests dispatch/tests`
-7. 分别在后台启动两个常驻服务（加载 `.env`）：
-   - 服务 A（`web-auto` Daemon）：`cd web-auto && uvicorn daemon:app --host 127.0.0.1 --port 8920`
-   - 服务 B（Dispatch Web 派发台）：`python3 -m dispatch.app`（默认监听 `127.0.0.1:8080`）
-8. 验证两个端口健康状态并返回访问地址 `http://127.0.0.1:8080/dispatch/`。
-````
+```markdown
+请先阅读 https://github.com/sunflow-ai/muse-fleet-dispatch/blob/main/README.md ：
+1. 帮我理解这个项目是怎么实现「多个 Muse 账号在一个 Web 页面同时聊天与派发任务」的；
+2. 按文档步骤帮我克隆并部署起来，并告诉我现在需要我准备什么（如目标站点地址、Cookie 文件等）。
+```
 
 ---
 
