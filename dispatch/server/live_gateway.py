@@ -12,7 +12,7 @@
 7. POST /live/:account/click    - 视口组件按钮点击穿透
 8. GET /live/:account/chat/:cid - 轮次状态直查 (v2 turn-state 代理, 供面板断线续查)
 
-v2 (2026-11-17, 见 v2-design.md §2.5/§2.6):
+v2 gateway (see docs/architecture.md):
 - 路由走 routing.py 单一路由表 + 健康感知自动故障转移 (Tailscale 主路 /
   SSH 隧道备路)；本文件不再持有硬编码路由 map (C10)。
 - handle_input 用线程化 SSE 读取器 + 网关心跳 (15s) + 看门狗 (60s)；
@@ -45,7 +45,7 @@ logger = logging.getLogger("live_gateway")
 # controller-local daemon base (kept as a deprecated alias; routing.py owns the table).
 DAEMON_BASE = routing.LOCAL_DAEMON_BASE
 
-# Terminal SSE event types (frozen, v2-design.md §2.3.5). Only these end a
+# Terminal SSE event types (frozen). Only these end a
 # stream as complete; anything else (EOF, network error, gateway_error,
 # watchdog) is `unknown`, never rendered as done.
 TERMINAL_EVENT_TYPES = ("done", "error", "interrupted")
@@ -63,7 +63,9 @@ CLICK_FALLBACK_WAIT_S = 30.0
 _direct_opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 # ---------------------------------------------------------------------------
-# Last-Known-Good Cache (LKGC) for Live History (v2-resilience)
+# Local snapshot cache (LKGC) for Live History: updated on successful fetches
+# for inspection/diagnostics. Note: on route failure, handle_history fails loud
+# with HTTP 502 + messages=[] + poll_down=True instead of serving stale cache.
 # 解决浏览器冷启动/网络瞬断导致前端被 502 轰炸与清空历史的顽疾。
 # 成功拉取时同步更新缓存；拉取失败时（如浏览器启动中/超时），优雅降级输出缓存内容并标记 warming_up=True。
 # ---------------------------------------------------------------------------

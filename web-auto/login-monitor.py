@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""web-auto 登录态 + 存活监控（跑在 252 上，供 cron/hook 每 5 分钟调用）。
+"""web-auto 登录态 + 存活监控（跑在主控机上，供 cron/hook 每 5 分钟调用）。
 
 设计要点（见 hardening/02-daemon-reliability.md §5）：
   - 只调 /api/status（逐账号），绝不调 /api/accounts：
@@ -31,11 +31,11 @@ import time
 import urllib.error
 import urllib.request
 
-# 路由总表（2026-11-16 21:09）：252 本机端口 -> 账号
+# 示例舰队端口映射，实际部署请按 config/machines.json 或本机映射端口调整
 DAEMONS = [
-    {"port": 8920, "label": "252", "accounts": ["agent-alpha", "agent-beta"]},
+    {"port": 8920, "label": "local", "accounts": ["agent-alpha", "agent-beta"]},
     {"port": 8921, "label": "edge-box-1", "accounts": ["agent-gamma", "agent-delta"]},
-    {"port": 8922, "label": "bois", "accounts": ["hark"]},
+    {"port": 8922, "label": "edge-box-2", "accounts": ["hark"]},
     {"port": 8923, "label": "edge-box-3", "accounts": ["agent-epsilon"]},
 ]
 

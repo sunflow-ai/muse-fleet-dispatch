@@ -111,8 +111,15 @@ class DispatchHTTPHandler(http.server.BaseHTTPRequestHandler):
         self._send(json.dumps({"error": "not found"}), "application/json; charset=utf-8", 404)
 
     def do_OPTIONS(self) -> None:
+        raw_origins = os.environ.get(
+            "DISPATCH_CORS_ORIGINS", "http://127.0.0.1:8080,http://localhost:8080"
+        )
+        allowed = {o.strip() for o in raw_origins.split(",") if o.strip()}
+        origin = (self.headers.get("Origin") or "").strip()
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
+        if origin and origin in allowed:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Dispatch-Admin-Key, X-CSRF-Token")
         self.send_header("Content-Length", "0")

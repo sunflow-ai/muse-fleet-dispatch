@@ -119,7 +119,7 @@ def sse_line(obj):
 
 
 # ---------------------------------------------------------------------------
-# Router: route table + failover policy (frozen, v2-design.md section 2.5.1)
+# Router: route table + failover policy (frozen)
 # ---------------------------------------------------------------------------
 
 def test_router_defaults_to_primary(tmp_path):

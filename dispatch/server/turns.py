@@ -364,7 +364,7 @@ DOC_FILES = ()
 # come from the mailbox SSOT (~/muse-mailbox) and self-update by
 # sha256, so they are not served from here.
 
-CAPS = ["threads", "longpoll", "progress", "decisions_v2", "delegate", "relay_hark", "hark_route", "idempotency", "sse",
+CAPS = ["threads", "longpoll", "progress", "decisions_v2", "delegate", "hark_route", "idempotency", "sse",
         "roles", "handoff", "release"]
 
 TWO_TIER = """两层（rt-1.6.0，SOP §F.0）：每台机器 = 接线员（role=operator）+ 主 agent（role=agent，默认）。
@@ -382,7 +382,7 @@ while True:
     while not done:
         做一步 → reply(task.id, "Markdown 结论")  /  progress(task.id, "正在 …")
         需要拍板 → ask(task.id, 问题, 选项) → 继续 wait 直到 kind=decision_answer
-        需要别的机器/浏览器里的 Hark → delegate(task.id, machine_id=… 或 relay="hark")
+        需要别的机器 → delegate(task.id, machine_id=…)
         d = wait(task.id, after=cursor, timeout=25)   # 每轮都调：心跳 + 收用户续聊/答案/子轮次结果
         cursor = d.cursor; 处理 d.events（user=用户新消息，要回复）；d.cancel_requested → 停手
     complete(task.id, "done", "一句话总结")"""
@@ -428,8 +428,7 @@ def protocol_doc():
             "rest": {"claim": "POST /claim {wait:25} 长轮询认领", "wait": "POST /wait {task_id, after, timeout}",
                      "reply": "POST /reply {task_id,text}", "progress": "POST /progress {task_id,text}",
                      "ask": "POST /ask {task_id,question,options,allow_text,expires_in_s}",
-                     "delegate": "POST /delegate {task_id, machine_id | relay:'hark', prompt, title, session, timeout_s}",
-                     "relay": "POST /relay {task_id(中继子轮次), kind:reply|progress|question|forwarded|result|error, text, msg_id, session}",
+                     "delegate": "POST /delegate {task_id, machine_id, prompt, title}",
                      "thread": "GET /threads/{task_id}", "complete": "POST /complete（与 v1 相同）",
                      "handoff": "POST /handoff {task_id, reason, eta_s} 接线员交本机主 agent（不失败、保租约 30 分钟）",
                      "release": "POST /release {task_id, reason, to_agent:true} 回队列不算失败（默认只给主 agent 再领）"},

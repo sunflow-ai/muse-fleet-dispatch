@@ -4,7 +4,7 @@
 负责将 Dispatch 的发信请求直连至无头浏览器守护服务，
 并捕获 real-time SSE delta 流推入 Dispatch 内存总线与数据库。
 
-v2 (2026-11-17, 见 v2-design.md §2.3.3/§2.5):
+v2 gateway bridge (see docs/architecture.md):
 - 路由走 routing.py 单一路由表 + 健康感知自动故障转移；不再持有硬编码
   路由 map (C10)。
 - turns 发信带 client_msg_id (=turn_id, C14) 与 trace_id；显式处理

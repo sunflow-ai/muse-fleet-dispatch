@@ -130,7 +130,7 @@ MCP_TOOLS = [
     },
     {
         "name": "dispatch_wait_message",
-        "description": "长轮询（最多 25 秒）等发给这个任务的新消息：用户续聊（kind=user）、决策答案、子任务进度与结果（child_done）、Hark 回帖（relay）。",
+        "description": "长轮询（最多 25 秒）等发给这个任务的新消息：用户续聊（kind=user）、决策答案、子任务进度与结果（child_done）。",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -144,38 +144,17 @@ MCP_TOOLS = [
     },
     {
         "name": "dispatch_delegate",
-        "description": "在自己正在执行的任务里，把一部分工作委托给另一台机器；或 relay=\"hark\" 建 Hark 中继卡（只在任务明确让 Hark 做时，用你自己浏览器里的 Hark，不跨机，SOP §C.0）。建的是子任务：它的回复、进度、决策卡片、结果实时出现在用户同一个会话里，结束时自动回传（child_done）；你结束了它会自动开新一轮让你接着做。最多 3 层、同时 5 个。",
+        "description": "在自己正在执行的任务里，把一部分工作委托给另一台机器。建的是子任务：它的回复、进度、决策卡片、结果实时出现在用户同一个会话里，结束时自动回传（child_done）；你结束了它会自动开新一轮让你接着做。最多 3 层、同时 5 个。",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "task_id": {"type": "string", "description": "你正在执行的父任务"},
-                "machine_id": {"type": "string", "description": "目标机器，如 hark-cloud-1；Hark 中继填 hark-browser 或用 relay"},
-                "relay": {"type": "string", "enum": ["hark"], "description": "hark = 由你自己在本机浏览器里登录的 Hark 对话里转述（中继子任务）；任务没明确让 Hark 做会被拒；用户主账号会先发决策卡"},
-                "session": {"type": "string", "description": "中继：Hark 会话 URL 或 id"},
-                "timeout_s": {"type": "integer", "description": "中继：多少秒没回写判超时（60–7200，默认 900）"},
+                "machine_id": {"type": "string", "description": "目标机器 ID"},
                 "prompt": {"type": "string"},
                 "title": {"type": "string"},
                 "idempotency_key": {"type": "string"},
             },
             "required": ["task_id", "prompt"],
-        },
-    },
-    {
-        "name": "dispatch_relay_event",
-        "description": "Hark 中继回写（先用 dispatch_delegate relay=\"hark\" 建中继子任务）。kind=reply 每条 Hark 回复原文（带 msg_id 去重）；progress Hark 进度或会话 URL（session）；question Hark 提的问题→web 决策卡片；forwarded 已把用户答案转告 Hark；result/error 结束中继。",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "task_id": {"type": "string", "description": "中继子任务 id"},
-                "kind": {"type": "string", "enum": ["reply", "progress", "question", "forwarded", "result", "error"]},
-                "text": {"type": "string"},
-                "msg_id": {"type": "string"},
-                "session": {"type": "string"},
-                "options": {"type": "array", "items": {"type": "object"}},
-                "allow_text": {"type": "boolean"},
-                "expires_in_s": {"type": "integer"},
-            },
-            "required": ["task_id", "kind", "text"],
         },
     },
     {
@@ -372,7 +351,7 @@ def _mcp_call(h, name, args):
                                      qid=args.get("qid"), role=role, style=args.get("style"), fields=args.get("fields")))
         if name == "dispatch_wait_message":
             return _mcp_text(T.wait_message(args.get("task_id"), mid, role=role, after=args.get("after"), timeout=args.get("timeout", 20)))
-        if name in ("dispatch_delegate", "dispatch_relay_event"):
+        if name == "dispatch_delegate":
             return _mcp_text("Hark 中继与委托子任务已下线", True)
         if name == "dispatch_handoff":
             return _mcp_text(T.handoff(args.get("task_id"), mid, reason=args.get("reason"), eta_s=args.get("eta_s")))

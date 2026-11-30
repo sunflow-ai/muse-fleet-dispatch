@@ -1,22 +1,19 @@
 # -*- coding: utf-8 -*-
 """Gateway routing + health-aware failover + tracing helpers (v2).
 
-Implements design v2-design.md section 2.5 (gateway health-aware
-auto-failover), section 2.6 (per-message tracing) and the frozen timeout
-table (section 2.2.2).
+Implements gateway health-aware auto-failover, per-message tracing, and the
+frozen timeout table (see docs/architecture.md).
 
-BOUNDARY (hard, section 2.5): the gateway only chooses *which URL to
-call*. It never starts, stops, restarts, or reconfigures tunnels,
-Tailscale, the tunnel watchdog, or any daemon.
+BOUNDARY (hard): the gateway only chooses *which URL to call*. It never starts,
+stops, restarts, or reconfigures tunnels, Tailscale, the tunnel watchdog, or any daemon.
 
-Routing table (contract C10): one table. ``machines.json`` carries a
-``daemon_routes`` block per migrated machine (primary = Tailscale route,
-fallback = SSH tunnel route). The built-in ``_DEFAULT_ROUTES`` below is
-only a fallback for machines without the block; it holds the SAME
-addresses. Failover SELECTS between the two routes; it never changes
-them. controller-local machines (agent-alpha/agent-beta) have no fallback route.
+Routing table: one table. ``machines.json`` carries a ``daemon_routes`` block
+per remote machine (primary = LAN/overlay route, fallback = SSH tunnel route).
+The built-in ``_DEFAULT_ROUTES`` below is only a fallback for machines without
+the block; it holds the SAME addresses. Failover SELECTS between the two routes;
+it never changes them. controller-local machines (agent-alpha/agent-beta) have no fallback route.
 
-Failover policy (frozen, section 2.5.1; per machine, independent):
+Failover policy (frozen; per machine, independent):
 - primary -> fallback: 2 consecutive probe failures on primary, OR
   1 probe failure + 1 request failure on primary.
 - fallback -> primary: 3 consecutive probe successes on primary AND
@@ -52,8 +49,7 @@ from typing import Dict, Optional, Tuple
 logger = logging.getLogger("dispatch.routing")
 
 # ---------------------------------------------------------------------------
-# Frozen timeout table (v2-design.md section 2.2.2 / appendix A).
-# Numbers are frozen; changing one requires updating the fault matrix.
+# Frozen timeout table (changing one requires updating the fault matrix).
 # ---------------------------------------------------------------------------
 CHAT_CONNECT_TIMEOUT = 5.0      # gateway -> daemon connect (/api/chat)
 HISTORY_TIMEOUT = 12.0          # /api/messages (+1 retry on fallback route)

@@ -4,7 +4,7 @@
 
 **Muse Fleet Dispatch** 将「前端 Web 派发控制面」与「底层 7×24 无头浏览器自动化引擎」解耦为一套可直接部署的开源方案：
 
-1. **`web-auto/`** — 浏览器自动化 SDK、CLI 与 7×24 FastAPI Daemon（默认端口 `8920`）：基于 **Patchright**（消除 CDP 自动化指纹泄漏）+ **生物力学拟人电机**（菲茨定律 + 三次贝塞尔曲线鼠标轨迹、非中心二维高斯落点、QWERTY 邻键错字纠错）+ **网络与风控熔断**（封堵 WebRTC UDP 真实 IP 泄漏、HTTP 429 / challenge 熔断锁）。
+1. **`web-auto/`** — 浏览器自动化 SDK、CLI 与 7×24 FastAPI Daemon（默认端口 `8920`）：基于 **Patchright**（消除 CDP 自动化指纹泄漏）+ **生物力学拟人电机**（菲茨定律 + 三次贝塞尔曲线鼠标轨迹、非中心二维高斯落点、QWERTY 邻键错字纠错）+ **网络与风控熔断**（`browser.py` 启动参数 `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` 封堵 WebRTC 非代理 UDP 泄漏、`stealth.js` 权限伪装及 HTTP 429 / challenge 熔断锁）。
 2. **`dispatch/` + `frontend/dispatch-web/`** — 多 Agent **Web 派发台**（默认端口 `8080/dispatch/`）、SQLite WAL 任务总线、SSE 实时流式输出网关、主备路由故障切换以及 **MCP（`/mcp/dispatch`）** 接口。
 
 ---
@@ -80,12 +80,13 @@ cp config/machines.example.json config/machines.json
 cp config/web-auto.example.yaml web-auto/config.yaml
 ```
 
-编辑 `.env`，填入你的目标站点 URL 与随机密钥：
+编辑 `.env`，填入你的目标站点 URL 与强随机密钥（**务必生成随机密钥，切勿留空或使用弱口令**）：
 
 ```bash
-MESEE_URL="https://你的目标站点域名"
-WEB_AUTO_TOKEN="用 openssl rand -hex 24 生成的随机密钥"
-DISPATCH_ADMIN_KEY="你的管理后台密码"
+MESEE_URL="https://muse.ai"
+HANK_URL="https://hark.com"
+WEB_AUTO_TOKEN="$(openssl rand -hex 24)"
+DISPATCH_ADMIN_KEY="$(openssl rand -hex 24)"
 DISPATCH_BIND="127.0.0.1"
 DISPATCH_PORT="8080"
 ```
@@ -236,8 +237,9 @@ cd frontend/dispatch-web && npm test
 
 ## 安全须知
 
+- **默认适用范围**：本套件默认面向 **本机（`127.0.0.1:8080`）或受信任局域网** 使用（`/api/dispatch/direct-config` 会向页面下发 `WEB_AUTO_TOKEN` 供直连）；若暴露至公网，请先在反向代理层加装统一认证。
 - **切勿提交密钥与会话文件**：`.gitignore` 已默认忽略 `.env`、`config/machines.json`、`web-auto/config.yaml`、`web-auto/cookies/`、`web-auto/profile*/`、`data/` 与 `*.db`。
-- **鉴权与 CORS**：生产或公网暴露前，务必设置高强度 `WEB_AUTO_TOKEN` 与 `DISPATCH_ADMIN_KEY`，并将 `DISPATCH_CORS_ORIGINS` 限制为实际控制台域名。
+- **强密钥与受限 CORS**：启动前务必通过 `openssl rand -hex 24` 设置 `WEB_AUTO_TOKEN` 与 `DISPATCH_ADMIN_KEY`，并将 `DISPATCH_CORS_ORIGINS` 限制为实际控制台来源。
 
 ## License
 
