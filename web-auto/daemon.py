@@ -1603,7 +1603,7 @@ async def get_status(machine_id: Optional[str] = Query(default=None), account: O
                 "machine_id": target,
                 "logged_in": getattr(c, "_last_logged_in", True),
                 "has_input": getattr(c, "_last_has_input", True),
-                "url": getattr(c, "_last_url", os.environ.get("MESEE_URL", "")),
+                "url": getattr(c, "_last_url", os.environ.get("MESEE_URL", "https://muse.ai")),
                 "title": getattr(c, "_last_title", "Chat"),
                 "is_locked": c.is_locked,
                 "lock_reason": c.lock_reason,

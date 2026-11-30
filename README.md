@@ -16,10 +16,10 @@
   十分钟上手 → <a href="#快速开始手动部署">快速开始</a>；不想自己配 → <a href="#部署前你需要准备什么只需准备-cookie">只需准备 Cookie，交给 AI Agent 部署</a>
 </p>
 
-**Muse Fleet Dispatch** 把「前端 Web 派发控制面」与「底层 7×24 无头浏览器自动化引擎」解耦成一套可直接部署的开源方案：
+**Muse Fleet Dispatch** 把 Web 派发台和底层浏览器自动化做成一套可直接部署的开源方案，分两部分：
 
-1. **`web-auto/`** — 浏览器自动化 SDK、CLI 与 7×24 FastAPI Daemon（默认端口 `8920`）：基于 **Patchright**（消除 CDP 自动化指纹泄漏）+ **生物力学拟人电机**（菲茨定律 + 三次贝塞尔曲线鼠标轨迹、非中心二维高斯落点、QWERTY 邻键错字纠错）+ **网络与风控熔断**（`browser.py` 启动参数 `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` 封堵 WebRTC 非代理 UDP 泄漏、`stealth.js` 权限伪装及 HTTP 429 / challenge 熔断锁）。
-2. **`dispatch/` + `frontend/dispatch-web/`** — 多 Agent **Web 派发台**（默认端口 `8080/dispatch/`）、SQLite WAL 任务总线、SSE 实时流式输出网关、主备路由故障切换以及 **MCP（`/mcp/dispatch`）** 接口。
+1. **`web-auto/`** — 浏览器自动化：SDK、CLI 与 FastAPI Daemon（默认端口 `8920`）。基于 Patchright（无 CDP 自动化指纹）+ 拟人操作（鼠标轨迹、打字节奏模拟真人）+ 风控熔断（WebRTC 泄漏封堵、429 与验证挑战熔断）。
+2. **`dispatch/` + `frontend/dispatch-web/`** — 多 Agent **Web 派发台**（默认端口 `8080/dispatch/`）：任务总线、实时流式输出、主备路由切换、**MCP（`/mcp/dispatch`）** 接口。
 
 ## 目录
 
@@ -31,6 +31,7 @@
 - [运行测试](#运行测试)
 - [常见问题与排障](#常见问题与排障)
 - [安全须知](#安全须知)
+- [免责声明](#免责声明)
 - [License](#license)
 
 ---
@@ -40,7 +41,7 @@
 ```mermaid
 flowchart TD
     Console["Web 派发控制台<br/>React + Vite + TS<br/>http://127.0.0.1:8080/dispatch/"]
-    Gateway["Dispatch 调度网关<br/>SQLite WAL 任务队列 · 主备路由<br/>SSE 对话流 · WebP / MJPEG 视口 · MCP"]
+    Gateway["Dispatch 调度网关<br/>任务队列 · 主备路由<br/>SSE 对话流 · WebP / MJPEG 视口 · MCP"]
     DaemonLocal["web-auto Daemon（本地）<br/>Patchright + 拟人电机<br/>http://127.0.0.1:8920"]
     DaemonEdge["web-auto Daemon（边缘节点）<br/>Tailscale / SSH 隧道直连<br/>http://EDGE_NODE_IP:8920"]
     AgentA["目标 Agent A"]
@@ -94,19 +95,14 @@ cp config/machines.example.json config/machines.json
 cp config/web-auto.example.yaml web-auto/config.yaml
 ```
 
-编辑 `.env`，填入你的目标站点 URL 与强随机密钥（**务必生成随机密钥，切勿留空或使用弱口令**）：
+编辑 `.env`，填入强随机密钥（**务必生成随机密钥，切勿留空或使用弱口令**）。目标站点地址不用配：`MESEE_URL` 默认就是 Muse（`https://muse.ai`），`HANK_URL` 默认就是 Hark（`https://hark.com`），有需要才覆盖：
 
 ```bash
-MESEE_URL="https://muse.ai"
-HANK_URL="https://hark.com"
 WEB_AUTO_TOKEN="$(openssl rand -hex 24)"
 DISPATCH_ADMIN_KEY="$(openssl rand -hex 24)"
 DISPATCH_BIND="127.0.0.1"
 DISPATCH_PORT="8080"
 ```
-
-> [!NOTE]
-> 仓库默认端口是 `8080`（`DISPATCH_PORT` 可改）。如果你在别的部署里看到 `8899`，那是部署时覆盖的值，不是仓库默认。
 
 ### 3. 安装依赖与构建前端
 
@@ -131,7 +127,7 @@ cd ../..
 
 #### 方式 A：导出 Netscape 格式 Cookie 文件（推荐，适合无桌面服务器）
 
-1. 在本地电脑浏览器登录目标站点（`MESEE_URL`）。
+1. 在本地电脑浏览器登录 Muse（`https://muse.ai`）。
 2. 使用浏览器插件（如 **Get cookies.txt LOCALLY**）导出 **Netscape 格式** 的 Cookie 文本。
 3. 将文件上传保存为 `web-auto/cookies/agent-alpha.txt`（文件名需与 `config/machines.json` 中的 `cookie_file` 一致）。
    - 多账号只需分别保存为 `cookies/agent-alpha.txt`、`cookies/agent-beta.txt` 等，互不串号。
@@ -222,25 +218,13 @@ python3 -m dispatch.app
 
 ```text
 muse-fleet-dispatch/
-├── config/
-│   ├── machines.example.json    # 多 Agent 舰队拓扑模板
-│   └── web-auto.example.yaml    # 浏览器指纹与代理配置模板
-├── dispatch/
-│   ├── app.py                   # Dispatch Web 服务独立启动入口 (:8080)
-│   ├── server/                  # SQLite WAL 总线、Live 网关、主备路由、MCP
-│   └── tests/                   # Dispatch 后端测试集
+├── config/                  # 舰队拓扑、浏览器配置模板
+├── dispatch/                # 派发台后端：网关、任务总线、路由、MCP
 ├── docs/
-│   └── architecture.md          # 架构、路由与 API 接口说明
-├── frontend/
-│   └── dispatch-web/            # React + Vite + TS 派发台前端源码
-├── web-auto/
-│   ├── daemon.py                # FastAPI 7x24 浏览器守护进程 (:8920)
-│   ├── web_auto.py              # 统一 CLI 入口
-│   ├── login-monitor.py         # 会话活性巡检脚本
-│   ├── web_client/              # Patchright / Biometrics / Stealth / DOM SDK
-│   ├── examples/                # Python SDK 调用示例
-│   └── tests/                   # web-auto 单元测试与不变量测试
-├── .env.example                 # 环境变量模板
+│   └── architecture.md      # 架构与接口说明
+├── frontend/dispatch-web/   # 派发台前端源码
+├── web-auto/                # 浏览器自动化：Daemon、CLI、驱动
+├── .env.example             # 环境变量模板
 ├── .gitignore
 └── LICENSE
 ```
@@ -260,31 +244,35 @@ cd frontend/dispatch-web && npm test
 ## 常见问题与排障
 
 **首次启动要等多久？**
-冷启动有界 60 秒（`WEB_AUTO_COLD_START_SEC` 可调），期间每 5 秒推送一次 `starting` 进度。超过 60 秒未就绪报 `cold_start_timeout`；浏览器起不来报 `cold_start_failed`。
+首次启动最多等 60 秒，期间会推送启动进度。超过 60 秒还没就绪，就是浏览器没起来，检查 Chromium 是否装好、机器资源是否够用。
 
 **发了新消息，上一条还在生成怎么办？**
-默认打断：新消息立即打断前序流，旧轮次平滑结算为 `done`。排队只发生在显式 `interrupt=False` 时，此时最多等 60 秒（`WEB_AUTO_LOCK_WAIT_SEC` 可调），超时报 `queue_timeout`。
+默认会打断：新消息立即打断上一条，旧的那条正常结束。只有明确设置了不打断，才会排队等，最多等 60 秒。
 
 **刷新页面会打断生成吗？**
-不会。客户端断开后，后台泵任务继续生成；刷新后从 DOM 历史续读。
+不会。客户端断开后，后台会继续生成；刷新后从 DOM 历史续读。
 
 **登录态失效了怎么办？**
-先跑 `--check` 验证 `logged_in`；失效就重新导出 Netscape 格式 Cookie，或用 `--login` 有头登录一次。查登录态用 `/api/status`，不要调 `/api/accounts`——它会崩掉 daemon，而且 `logged_in` 恒为 `false`。
+先跑 `--check` 验证登录状态；失效就重新导出 Netscape 格式 Cookie，或用 `--login` 有头登录一次。查登录态用 `/api/status`，不要调 `/api/accounts`——它会让 daemon 崩掉，而且结果一直是未登录。
 
 **历史拉不到，返回 502？**
-双路由都失败时返回 `502` + `poll_down: true`，不做陈旧缓存兜底。检查 daemon 是否在线、路由是否已切到 `fallback`。
+两条路由都失败时会返回 502，也不返回旧缓存。检查 daemon 是否在线、路由是否已切到备用链路。
 
 **端口被占用？**
 网关默认 `8080`（`DISPATCH_PORT`），daemon 默认 `8920`。改环境变量或启动参数即可。
 
-**看到 `423 locked_423`？**
-安全挑战锁定。等锁定解除后再试，不要反复重试。
+**看到 423？**
+这是安全挑战锁定。等锁定解除后再试，不要反复重试。
 
 ## 安全须知
 
 - **默认适用范围**：本套件默认面向 **本机（`127.0.0.1:8080`）或受信任局域网** 使用（`/api/dispatch/direct-config` 会向页面下发 `WEB_AUTO_TOKEN` 供直连）；若暴露至公网，请先在反向代理层加装统一认证。
 - **切勿提交密钥与会话文件**：`.gitignore` 已默认忽略 `.env`、`config/machines.json`、`web-auto/config.yaml`、`web-auto/cookies/`、`web-auto/profile*/`、`data/` 与 `*.db`。
 - **强密钥与受限 CORS**：启动前务必通过 `openssl rand -hex 24` 设置 `WEB_AUTO_TOKEN` 与 `DISPATCH_ADMIN_KEY`，并将 `DISPATCH_CORS_ORIGINS` 限制为实际控制台来源。
+
+## 免责声明
+
+本项目仅供学习与技术交流。请遵守 Muse、Hark 等目标平台的服务条款；模拟浏览器操作账号可能违反平台规则，存在账号受限的风险，风险由使用者自行承担。作者不对因使用本项目造成的任何损失负责。
 
 ## License
 

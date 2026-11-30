@@ -151,9 +151,9 @@ class WebClient:
             headless=headless,
         )
         self.cfg = self.session.cfg
-        # 站点地址一律从环境变量读（MESEE_URL / HANK_URL），源码与配置里不留字面地址
-        _mesee_url = os.environ.get("MESEE_URL", "").strip()
-        _hank_url = os.environ.get("HANK_URL", "").strip()
+        # 目标站点地址：默认即官方地址，可用环境变量覆盖（MESEE_URL / HANK_URL）
+        _mesee_url = os.environ.get("MESEE_URL", "https://muse.ai").strip()
+        _hank_url = os.environ.get("HANK_URL", "https://hark.com").strip()
         self.web_url = _mesee_url or self.cfg.get("web_url") or self.cfg.get("mesee_url") or ""
         # 若 cookie 文件包含 Hank 站点域名特征，自动将目标站点对齐至 HANK_URL
         if cookies_file and _hank_url and os.path.exists(cookies_file):
