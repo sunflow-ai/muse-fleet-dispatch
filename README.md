@@ -45,10 +45,11 @@
 如果你正在使用 AI Coding Agent（如 Claude Code、Cursor、Codex、Antigravity 等）协助部署，直接复制以下 Markdown 指令发给 Agent 即可：
 
 ````markdown
-请帮我部署并启动 Muse Fleet Dispatch（`web-auto` + `dispatch` Web 派发台），严格按以下步骤执行：
+请帮我部署并启动 Muse Fleet Dispatch（仓库地址：`https://github.com/sunflow-ai/muse-fleet-dispatch.git`，包含 `web-auto` + `dispatch` Web 派发台），严格按以下步骤执行：
 
-1. 检查前置环境：确认 `python3`（>= 3.11）、`node`（>= 20）、`npm` 可用。
-2. 克隆或进入仓库根目录后，初始化配置文件（不要覆盖已有配置）：
+1. 检查前置环境：确认 `git`、`python3`（>= 3.11）、`node`（>= 20）、`npm` 可用。
+2. 克隆仓库并初始化配置文件（若已在仓库目录内则跳过 `git clone`，不要覆盖已有配置）：
+   - `git clone https://github.com/sunflow-ai/muse-fleet-dispatch.git && cd muse-fleet-dispatch`
    - `cp -n .env.example .env`
    - `cp -n config/machines.example.json config/machines.json`
    - `cp -n config/web-auto.example.yaml web-auto/config.yaml`
